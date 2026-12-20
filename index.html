@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>AZthi Toán Minh - Phiên Bản Miễn Phí (FREE) Cho Giáo Viên Toán (Auto Web/App, PowerPoint Âm Thanh Vỗ Tay & Xẹc Xẹc)</title>
 
   <!-- KaTeX (Render công thức Toán học chuẩn sắc nét) -->
@@ -20,7 +21,7 @@
 
   <style>
     /* ==========================================================================
-       1. HỆ THỐNG BIẾN MÀU & CẤU TRÚC GIAO DIỆN (ONLINE + OFFLINE READY)
+       1. HỆ THỐNG BIẾN MÀU & CẤU TRÚC GIAO DIỆN (GITHUB PAGES ONLINE READY)
        ========================================================================== */
     :root {
       --navy-dark: #0f2352;
@@ -126,8 +127,7 @@
       padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
     }
     .status-online { background: var(--emerald-soft); color: #065f46; }
-    .status-offline { background: var(--amber-soft); color: #92400e; }
-
+    
     .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .teacher-profile {
       display: flex; align-items: center; gap: 10px; padding: 4px 10px;
@@ -743,8 +743,8 @@
                 <span class="stat-label">Link &amp; Mã QR Chia sẻ</span>
                 <div class="stat-icon" style="background:#f3e8ff;color:#7c3aed">📲</div>
               </div>
-              <div class="stat-value">3 Kênh</div>
-              <div class="stat-sub">HS lớp • Thí sinh tự do • Offline</div>
+              <div class="stat-value">2 Kênh</div>
+              <div class="stat-sub">Học sinh lớp • Thí sinh tự do</div>
             </div>
             <div class="stat-footer">Lấy link &amp; quét mã QR ngay →</div>
           </div>
@@ -1068,11 +1068,11 @@
       </section>
 
       <!-- ==================================================================
-           VIEW 4: LINK CHIA SẺ (HS, THÍ SINH TỰ DO, OFFLINE, NETLIFY) & MÃ QR
+           VIEW 4: LINK CHIA SẺ (HS, THÍ SINH TỰ DO, ONLINE) & MÃ QR
            ================================================================== -->
       <section id="view-qrtools" class="view-section">
         <div class="card" style="margin-bottom:20px">
-          <h2 style="font-size:18px;font-weight:800;margin-bottom:6px">🔗 Trung tâm Link Chia sẻ Nhanh (Học sinh • Thí sinh tự do • Link Offline • App Online)</h2>
+          <h2 style="font-size:18px;font-weight:800;margin-bottom:6px">🔗 Trung tâm Link Chia sẻ Nhanh (Học sinh • Thí sinh tự do • App Online)</h2>
           <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px">
             Sao chép link hoặc tạo mã QR ngay cho từng đối tượng tham gia giải bài và ôn luyện.
           </p>
@@ -1098,18 +1098,8 @@
               </div>
             </div>
 
-            <div style="padding:14px;border:1px solid var(--border-color);border-radius:14px;background:#fffbeb;border-color:#fde68a">
-              <div style="font-weight:800;color:#92400e;font-size:14px">📴 3. Link chia sẻ Offline (Chạy nội bộ / Tệp cục bộ)</div>
-              <div style="font-size:12px;color:#78350f;margin-top:2px">Dùng khi chia sẻ qua Zalo / USB / mạng nội bộ không cần internet</div>
-              <div class="share-link-box" style="background:#fff">
-                <input type="text" id="shareOfflineLinkInput" class="share-link-input" readonly>
-                <button class="btn btn-amber btn-sm" onclick="copyShareInput('shareOfflineLinkInput')">📋 Sao chép</button>
-                <button class="btn btn-white btn-sm" onclick="downloadOfflineSharePackage()">⬇️ Tải gói Offline (.HTML)</button>
-              </div>
-            </div>
-
             <div style="padding:14px;border:1px solid var(--border-color);border-radius:14px;background:#ecfdf5;border-color:#a7f3d0">
-              <div style="font-weight:800;color:#065f46;font-size:14px">🌐 4. App làm bài trực tiếp Online (Netlify)</div>
+              <div style="font-weight:800;color:#065f46;font-size:14px">🌐 3. App làm bài trực tiếp Online (Netlify)</div>
               <div style="font-size:12px;color:#047857;margin-top:2px">Trang làm bài trực tuyến chính thức của Thầy Minh</div>
               <div class="share-link-box" style="background:#fff">
                 <input type="text" id="shareOnlineNetlifyInput" class="share-link-input" value="https://azthitoanminh.netlify.app/" readonly>
@@ -1552,7 +1542,7 @@
   // =========================================================================
   // CẤU HÌNH ĐỒNG BỘ ĐÁM MÂY (DÁN LINK FIREBASE REALTIME DATABASE CỦA BẠN VÀO ĐÂY)
   // =========================================================================
-  const FIREBASE_DB_URL = "https://free-math-website.netlify.app/"; // <-- THAY LINK FIREBASE CỦA BẠN VÀO ĐÂY (không có dấu / ở cuối)
+  const FIREBASE_DB_URL = ""; // Để trống nếu chạy độc lập trên GitHub Pages (không lỗi CORS). Nếu dùng Firebase Realtime Database, dán link https://your-project.firebaseio.com (không có dấu / ở cuối).
 
   // Tự động lấy đúng tên miền thực tế bạn đang chạy (Netlify / tên miền riêng)
   const CURRENT_SITE_URL = window.location.href.startsWith("http")
@@ -1659,7 +1649,8 @@
   // =========================================================================
   // HÀM ĐỒNG BỘ CLOUD (TỰ ĐỘNG ĐẨY & TẢI DỮ LIỆU GIỮA GIÁO VIÊN VÀ HỌC SINH)
   // =========================================================================
-  const isCloudConfigured = () => FIREBASE_DB_URL && !FIREBASE_DB_URL.includes("YOUR-PROJECT-ID");
+  const CLEAN_CLOUD_URL = (FIREBASE_DB_URL || "").replace(/\/+$/, "");
+  const isCloudConfigured = () => Boolean(CLEAN_CLOUD_URL && CLEAN_CLOUD_URL.includes("firebaseio.com"));
 
   async function syncToCloud() {
     if (!isCloudConfigured() || !navigator.onLine) return;
@@ -1674,7 +1665,7 @@
         exams: appData.exams,
         updatedAt: Date.now()
       };
-      await fetch(`${FIREBASE_DB_URL}/azthi_config.json`, {
+      await fetch(`${CLEAN_CLOUD_URL}/azthi_config.json`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(teacherPayload)
@@ -1688,7 +1679,7 @@
   async function pushScoreToCloud(scoreRecord) {
     if (!isCloudConfigured() || !navigator.onLine) return;
     try {
-      await fetch(`${FIREBASE_DB_URL}/azthi_scores.json`, {
+      await fetch(`${CLEAN_CLOUD_URL}/azthi_scores.json`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(scoreRecord)
@@ -1702,8 +1693,8 @@
     if (!isCloudConfigured() || !navigator.onLine) return;
     try {
       const [cfgRes, scoresRes] = await Promise.all([
-        fetch(`${FIREBASE_DB_URL}/azthi_config.json`),
-        fetch(`${FIREBASE_DB_URL}/azthi_scores.json`)
+        fetch(`${CLEAN_CLOUD_URL}/azthi_config.json`),
+        fetch(`${CLEAN_CLOUD_URL}/azthi_scores.json`)
       ]);
       const cfg = await cfgRes.json();
       const scoresObj = await scoresRes.json();
@@ -3092,7 +3083,7 @@ ${slides.map((s, i) => s.kind === "title"
   }
 
   /* ==========================================================================
-     11. LINK CHIA SẺ (HS, THÍ SINH TỰ DO, OFFLINE) & MÃ QR ĐA NĂNG
+     11. LINK CHIA SẺ (HS, THÍ SINH TỰ DO, ONLINE) & MÃ QR ĐA NĂNG
      ========================================================================== */
   function populateShareLinks() {
     const baseUrl = window.location.href.split("?")[0].split("#")[0];
@@ -3102,14 +3093,11 @@ ${slides.map((s, i) => s.kind === "title"
     const freeLink = baseUrl.startsWith("http")
       ? `${baseUrl}?mode=free&exam=${encodeURIComponent(currentExamId || "")}`
       : `${ONLINE_NETLIFY_APP_URL}?mode=free`;
-    const offlineLink = `${baseUrl}?offline=1`;
 
     const sEl = document.getElementById("shareStudentLinkInput");
     const fEl = document.getElementById("shareFreeCandidateLinkInput");
-    const oEl = document.getElementById("shareOfflineLinkInput");
     if (sEl) sEl.value = studentLink;
     if (fEl) fEl.value = freeLink;
-    if (oEl) oEl.value = offlineLink;
   }
 
   function copyShareInput(inputId) {
@@ -3140,18 +3128,6 @@ ${slides.map((s, i) => s.kind === "title"
       link,
       "QR_Tham_Gia_Lam_Bai.png"
     );
-  }
-
-  function downloadOfflineSharePackage() {
-    const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-    const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "AZthi_Toan_Minh_Offline.html";
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast("⬇️ Đã tải tệp chia sẻ Offline (.HTML)!");
   }
 
   function openQRModal(title, subtitle, qrPayload, labelInside, codeIdText, fileName) {
@@ -3480,7 +3456,7 @@ ${slides.map((s, i) => s.kind === "title"
     dashboard: "Màn hình chính",
     classes: "Quản lý Lớp học & Mã QR Lớp",
     exams: "Đề thi Toán • Giữ Ảnh • AI Đáp án • Trình chiếu & YouTube",
-    qrtools: "Link Chia sẻ (HS, Tự do, Offline, Netlify) & Mã QR",
+    qrtools: "Link Chia sẻ (HS, Thí sinh tự do, Online) & Mã QR",
     practice: "Phòng Làm bài & Thi thử (Nhập Tên & Lớp)",
     scores: "Lọc Bảng Điểm Vinh Danh Nhất – Nhì – Ba theo Thời gian",
     utilities: "3 Trò chơi Gọi tên & Tiện ích Lớp học"
@@ -3502,16 +3478,11 @@ ${slides.map((s, i) => s.kind === "title"
 
   function updateNetworkIndicator() {
     const badge = document.getElementById("networkStatus");
-    if (navigator.onLine) {
-      badge.className = "status-badge status-online";
-      badge.textContent = "● Trực tuyến (Online)";
-    } else {
-      badge.className = "status-badge status-offline";
-      badge.textContent = "● Ngoại tuyến (Offline)";
-    }
+    if (!badge) return;
+    badge.className = "status-badge status-online";
+    badge.textContent = isCloudConfigured() ? "● Đã đồng bộ Cloud" : "● Trực tuyến (GitHub Pages)";
   }
   window.addEventListener("online", updateNetworkIndicator);
-  window.addEventListener("offline", updateNetworkIndicator);
 
   function updateTeacherUI() {
     const name = appData.teacherName || "THẦY/CÔ GIÁO TOÁN";
