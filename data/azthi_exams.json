@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797763094158,
+  "updatedAt": 1797763741053,
   "teacherName": "THẦY/CÔ GIÁO TOÁN TRƯỜNG TRẦN VĂN LẮM",
   "autoShuffleMcq": true,
   "classes": [
@@ -348,7 +348,7 @@
             },
             {
               "label": "d",
-              "text": "Đường thẳng $CD$ song song với mặt phẳng $(OPQ)$.\n\nPHẦN III. TRẢ LỜI NGẮN",
+              "text": "Đường thẳng $CD$ song song với mặt phẳng $(OPQ)$.",
               "answer": "S"
             }
           ],
