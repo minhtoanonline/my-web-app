@@ -583,6 +583,12 @@
       <button class="nav-item" data-target="exams">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         <span class="sidebar-text">Đề thi &amp; Trình chiếu</span>
+</button>
+<button class="nav-item" data-target="exammanage">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+  </svg>
+  <span class="sidebar-text">Quản lý thi</span>
       </button>
       <button class="nav-item" data-target="qrtools">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
@@ -605,6 +611,7 @@
 
   <!-- MOBILE BOTTOM NAVIGATION -->
   <nav class="mobile-nav">
+    <button class="mobile-nav-item" data-target="exammanage"><span class="icon">🗂️</span><span>QL Thi</span></button>
     <button class="mobile-nav-item active" data-target="dashboard"><span class="icon">🏠</span><span>Trang chủ</span></button>
     <button class="mobile-nav-item" data-target="exams"><span class="icon">📝</span><span>Đề Toán</span></button>
     <button class="mobile-nav-item" data-target="qrtools"><span class="icon">📲</span><span>Link/QR</span></button>
@@ -760,6 +767,209 @@
           </div>
         </div>
       </section>
+
+<!-- VIEW: QUẢN LÝ THI -->
+<section id="view-exammanage" class="view-section">
+  <!-- 1. BỘ ĐIỀU KHIỂN TRẠNG THÁI, THỜI GIAN BẮT ĐẦU - KẾT THÚC & XUẤT ĐIỂM -->
+<!-- 1. NÚT CHIA SẺ LINK / MÃ QR KHI MỞ ĐỀ THI -->
+<div style="margin-top:12px;padding:12px 14px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+  <div>
+    <strong style="color:var(--navy-primary);font-size:13.5px">📲 Chia sẻ Link / Mã QR đề thi</strong>
+    <div id="emShareStatusHint" style="font-size:12px;color:var(--text-muted)">
+      Bấm sao chép Link hoặc mở Mã QR để gửi học sinh vào thi ngay khi đề đang mở.
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn btn-primary btn-sm" onclick="copyManagedExamShareLink()">📋 Sao chép Link</button>
+    <button class="btn btn-purple btn-sm" onclick="openManagedExamQR()">📲 Mở Mã QR</button>
+  </div>
+</div>
+
+<!-- 2. THANG ĐIỂM TỪNG PHẦN & XÁO TRỘN THEO TỪNG PHẦN -->
+<div style="margin-top:12px;padding:14px;border-radius:12px;background:#f8fafc;border:1px solid var(--border-color)">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+    <strong style="font-size:13.5px;color:var(--navy-primary)">⚖️ Thang điểm của từng phần (Tổng 10 điểm)</strong>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-amber btn-sm" onclick="shuffleManagedExamByParts()">🔀 Xáo trộn theo từng phần</button>
+      <button class="btn btn-emerald btn-sm" onclick="saveManagedExamScoringScale()">💾 Lưu thang điểm</button>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+    <div>
+      <label class="form-label" style="font-size:12px">Phần 1 (ABCD)</label>
+      <input type="number" step="0.25" min="0" max="10" id="emScaleP1" class="form-control" value="3">
+    </div>
+    <div>
+      <label class="form-label" style="font-size:12px">Phần 2 (Đúng/Sai)</label>
+      <input type="number" step="0.25" min="0" max="10" id="emScaleP2" class="form-control" value="4">
+    </div>
+    <div>
+      <label class="form-label" style="font-size:12px">Phần 3 (Trả lời ngắn)</label>
+      <input type="number" step="0.25" min="0" max="10" id="emScaleP3" class="form-control" value="3">
+    </div>
+    <div>
+      <label class="form-label" style="font-size:12px">Phần 4 (Tự luận)</label>
+      <input type="number" step="0.25" min="0" max="10" id="emScaleP4" class="form-control" value="0">
+    </div>
+  </div>
+  <div id="emScaleTotalNote" style="font-size:12px;font-weight:700;color:var(--navy-dark);margin-top:8px">
+    Tổng thang điểm: 10.00 điểm
+  </div>
+</div>
+
+<!-- 3. Ô VUÔNG TÍCH CHỌN CHỐNG VI PHẠM 1, 2, 3, 4, 5 KHI THI -->
+<div style="margin-top:12px;padding:14px;border-radius:12px;background:#fef2f2;border:1px solid #fecaca">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+    <strong style="font-size:13.5px;color:#991b1b">🛡️ Chống vi phạm khi thi (Tích vào ô vuông để bật)</strong>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <label style="font-size:12px;font-weight:700;color:#7f1d1d">Tự thu bài khi vi phạm:</label>
+      <input type="number" id="emMaxViolations" min="1" max="10" value="3" class="form-control" style="width:68px;padding:4px 8px;font-size:12px">
+      <span style="font-size:12px;color:#7f1d1d">lần</span>
+      <button class="btn btn-danger btn-sm" onclick="saveManagedAntiCheat()">💾 Lưu chống vi phạm</button>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
+    <label class="toggle-pill" style="background:#fff;border-color:#fca5a5">
+      <input type="checkbox" id="acRule1">
+      <span>1. Chặn chuyển tab / rời khỏi trình duyệt</span>
+    </label>
+    <label class="toggle-pill" style="background:#fff;border-color:#fca5a5">
+      <input type="checkbox" id="acRule2">
+      <span>2. Bắt buộc chế độ toàn màn hình (Fullscreen)</span>
+    </label>
+    <label class="toggle-pill" style="background:#fff;border-color:#fca5a5">
+      <input type="checkbox" id="acRule3">
+      <span>3. Chặn sao chép, dán &amp; nhấn chuột phải</span>
+    </label>
+    <label class="toggle-pill" style="background:#fff;border-color:#fca5a5">
+      <input type="checkbox" id="acRule4">
+      <span>4. Xáo trộn câu hỏi theo từng phần khi bắt đầu thi</span>
+    </label>
+    <label class="toggle-pill" style="background:#fff;border-color:#fca5a5">
+      <input type="checkbox" id="acRule5">
+      <span>5. Cảnh báo trực tiếp &amp; ghi nhận mỗi lần vi phạm</span>
+    </label>
+  </div>
+</div>
+
+
+  <div class="card" style="margin-bottom:20px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+      <div>
+        <h2 style="font-size:18px;font-weight:800;color:var(--navy-primary)">🗂️ Quản lý thi &amp; Giám sát phòng thi</h2>
+        <p style="font-size:13px;color:var(--text-muted)">Đóng/mở đề, hẹn giờ bắt đầu – kết thúc, xem đề gốc, xử lý sự cố và xem chi tiết đúng/sai của học sinh.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-emerald btn-sm" onclick="exportScoresCSV()">📥 Xuất file Excel điểm</button>
+        <button class="btn btn-primary btn-sm" onclick="refreshExamManageView()">🔄 Làm mới bảng điểm</button>
+      </div>
+    </div>
+
+    <div class="two-col-grid" style="background:#f8fafc;padding:14px;border-radius:14px;border:1px solid var(--border-color)">
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">Đề thi đang quản lý</label>
+        <select id="emExamSelect" class="form-control" onchange="selectManagedExam(this.value)"></select>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+          <button class="btn btn-emerald btn-sm" id="emToggleOpenBtn" onclick="toggleExamOpenStatus()">🔓 Mở đề thi</button>
+          <button class="btn btn-white btn-sm" onclick="openOriginalExamModal()">📄 Xem đề gốc</button>
+          <button class="btn btn-primary btn-sm" onclick="jumpToEditExamQuestions()">✍️ Soạn câu hỏi</button>
+          <button class="btn btn-amber btn-sm" onclick="duplicateManagedExam()">🧬 Nhân bản</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteManagedExam()">🗑️ Xóa đề</button>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">Thời gian mở đề (Bắt đầu → Kết thúc)</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <input type="datetime-local" id="emStartTimeInput" class="form-control" title="Thời gian bắt đầu">
+          <input type="datetime-local" id="emEndTimeInput" class="form-control" title="Thời gian kết thúc">
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;flex-wrap:wrap;gap:8px">
+          <span id="emStatusBadge" class="status-badge status-online">● Đang mở</span>
+          <button class="btn btn-primary btn-sm" onclick="saveExamSchedule()">💾 Lưu thời gian</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. DANH SÁCH ĐỀ THI -->
+  <div class="card" style="margin-bottom:20px">
+    <h3 style="font-size:16px;font-weight:800;margin-bottom:12px">📚 Danh sách đề thi</h3>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Mã đề</th>
+            <th>Tên đề thi</th>
+            <th>Số câu</th>
+            <th>Trạng thái</th>
+            <th>Bắt đầu → Kết thúc</th>
+            <th>Thao tác nhanh</th>
+          </tr>
+        </thead>
+        <tbody id="emExamsListBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 3. THEO DÕI HỌC SINH ĐANG LÀM BÀI & XỬ LÝ SỰ CỐ / NỘP BÀI THAY -->
+  <div class="card" style="margin-bottom:20px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+      <div>
+        <h3 style="font-size:16px;font-weight:800">👀 Theo dõi học sinh làm bài &amp; Xử lý sự cố</h3>
+        <p style="font-size:12.5px;color:var(--text-muted)">Hỗ trợ cộng giờ, mở khóa làm lại hoặc <strong>Nộp bài thay</strong> (cả khi chưa hết giờ lẫn đã hết giờ).</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-amber btn-sm" onclick="forceSubmitAllInProgress()">📨 Nộp bài thay tất cả</button>
+        <button class="btn btn-white btn-sm" onclick="renderLiveMonitorTable()">🔄 Cập nhật</button>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Học sinh</th>
+            <th>Lớp</th>
+            <th>Đề thi</th>
+            <th>Đã làm</th>
+            <th>Còn lại</th>
+            <th>Trạng thái</th>
+            <th>Xử lý sự cố / Nộp thay</th>
+          </tr>
+        </thead>
+        <tbody id="emLiveMonitorBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 4. BẢNG ĐIỂM & XEM KẾT QUẢ CÂU ĐÚNG / SAI CỦA HỌC SINH -->
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+      <h3 style="font-size:16px;font-weight:800">📊 Bảng điểm &amp; Kết quả câu đúng / sai</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-emerald btn-sm" onclick="exportScoresCSV()">📥 Xuất Excel (.CSV)</button>
+        <button class="btn btn-white btn-sm" onclick="refreshExamManageView()">🔄 Làm mới bảng điểm</button>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Thời gian nộp</th>
+            <th>Học sinh</th>
+            <th>Lớp</th>
+            <th>Đề thi</th>
+            <th>Đúng / Tổng</th>
+            <th>Điểm</th>
+            <th>Ghi chú</th>
+            <th>Chi tiết</th>
+          </tr>
+        </thead>
+        <tbody id="emScoresBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
       <!-- VIEW 2: CLASSES -->
       <section id="view-classes" class="view-section">
@@ -1132,6 +1342,9 @@
           </div>
 
           <div class="form-group">
+	<div id="practiceNoSharedAlert" style="display:none;padding:14px 16px;border-radius:12px;background:#fef2f2;border:1px dashed #fca5a5;color:#991b1b;font-size:13.5px;margin-bottom:12px">
+ 	 🔒 Hiện chưa có đề thi nào được Giáo viên chia sẻ. Vui lòng chờ Giáo viên mở và chia sẻ đề thi.
+</div>
             <label class="form-label">Chọn đề thi / Bộ ôn tập Toán</label>
             <select id="practiceExamSelect" class="form-control"></select>
           </div>
@@ -1454,7 +1667,27 @@
     </div>
   </div>
 </div>
+<!-- MODAL XEM ĐỀ GỐC / CHI TIẾT ĐỀ -->
+<div class="modal-backdrop" id="originalExamModal">
+  <div class="modal-box" style="max-width:780px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3 id="originalExamModalTitle" style="font-size:18px;font-weight:800;color:var(--navy-primary)">📄 Đề gốc</h3>
+      <button class="btn btn-danger btn-sm" onclick="document.getElementById('originalExamModal').classList.remove('open')">Đóng</button>
+    </div>
+    <div id="originalExamModalContent" style="max-height:70vh;overflow-y:auto;padding-right:6px"></div>
+  </div>
+</div>
 
+<!-- MODAL XEM KẾT QUẢ ĐÚNG / SAI TỪNG CÂU CỦA HỌC SINH -->
+<div class="modal-backdrop" id="studentDetailModal">
+  <div class="modal-box" style="max-width:780px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3 id="studentDetailModalTitle" style="font-size:18px;font-weight:800;color:var(--navy-primary)">🔍 Kết quả chi tiết học sinh</h3>
+      <button class="btn btn-danger btn-sm" onclick="document.getElementById('studentDetailModal').classList.remove('open')">Đóng</button>
+    </div>
+    <div id="studentDetailModalContent" style="max-height:70vh;overflow-y:auto;padding-right:6px"></div>
+  </div>
+</div>
 <div class="toast" id="toastBox"></div>
 
 <script>
@@ -3122,6 +3355,687 @@
     await pullExamsFromGitHub(true);
     checkDeepLinkOnLoad();
   }
+/* ===== MODULE QUẢN LÝ THI ===== */
+  if (!appData.examMeta) appData.examMeta = {};
+  if (!appData.liveSessions) appData.liveSessions = [];
+
+  function getExamMeta(examId) {
+    if (!appData.examMeta[examId]) {
+      appData.examMeta[examId] = { isOpen: true, startTime: "", endTime: "" };
+    }
+    return appData.examMeta[examId];
+  }
+
+  function isExamCurrentlyOpen(examId) {
+    const meta = getExamMeta(examId);
+    if (!meta.isOpen) return { open: false, reason: "Đề thi đang bị Giáo viên ĐÓNG." };
+    const now = Date.now();
+    if (meta.startTime && now < new Date(meta.startTime).getTime()) {
+      return { open: false, reason: `Chưa đến giờ mở đề (${meta.startTime.replace("T", " ")}).` };
+    }
+    if (meta.endTime && now > new Date(meta.endTime).getTime()) {
+      return { open: false, reason: `Đề thi đã hết hạn (${meta.endTime.replace("T", " ")}).` };
+    }
+    return { open: true, reason: "Đang mở" };
+  }
+
+  function refreshExamManageView() {
+    const sel = document.getElementById("emExamSelect");
+    if (!sel) return;
+    sel.innerHTML = "";
+    appData.exams.forEach(e => sel.add(new Option(`${e.title} (Mã ${e.code})`, e.id)));
+    if (!appData.exams.some(e => e.id === currentExamId)) currentExamId = appData.exams[0]?.id || null;
+    if (currentExamId) sel.value = currentExamId;
+    renderManagedExamControls();
+    renderManagedExamsTable();
+    renderLiveMonitorTable();
+    renderManagedScoresTable();
+    showToast("🔄 Đã làm mới dữ liệu Quản lý thi & Bảng điểm!");
+  }
+
+  function selectManagedExam(examId) {
+    currentExamId = examId;
+    renderManagedExamControls();
+  }
+
+  function renderManagedExamControls() {
+    const exam = appData.exams.find(e => e.id === currentExamId);
+    if (!exam) return;
+    const meta = getExamMeta(exam.id);
+    const status = isExamCurrentlyOpen(exam.id);
+    const badge = document.getElementById("emStatusBadge");
+    const btn = document.getElementById("emToggleOpenBtn");
+    document.getElementById("emStartTimeInput").value = meta.startTime || "";
+    document.getElementById("emEndTimeInput").value = meta.endTime || "";
+
+    if (badge) {
+      badge.className = status.open ? "status-badge status-online" : "status-badge status-offline";
+      badge.textContent = status.open ? "● Đang mở cho học sinh" : `● ${status.reason}`;
+    }
+    if (btn) {
+      btn.textContent = meta.isOpen ? "🔒 Đóng đề thi" : "🔓 Mở đề thi";
+      btn.className = meta.isOpen ? "btn btn-danger btn-sm" : "btn btn-emerald btn-sm";
+    }
+  }
+
+  function toggleExamOpenStatus(examIdOverride) {
+    const id = examIdOverride || currentExamId;
+    if (!id) return;
+    const meta = getExamMeta(id);
+    meta.isOpen = !meta.isOpen;
+    saveData(true);
+    renderManagedExamControls();
+    renderManagedExamsTable();
+    showToast(meta.isOpen ? "🔓 Đã MỞ đề thi!" : "🔒 Đã ĐÓNG đề thi!");
+  }
+
+  function saveExamSchedule() {
+    if (!currentExamId) return;
+    const meta = getExamMeta(currentExamId);
+    meta.startTime = document.getElementById("emStartTimeInput").value || "";
+    meta.endTime = document.getElementById("emEndTimeInput").value || "";
+    saveData(true);
+    renderManagedExamControls();
+    renderManagedExamsTable();
+    showToast("💾 Đã lưu thời gian bắt đầu & kết thúc!");
+  }
+
+  function renderManagedExamsTable() {
+    const tbody = document.getElementById("emExamsListBody");
+    if (!tbody) return;
+    tbody.innerHTML = appData.exams.map(exam => {
+      const meta = getExamMeta(exam.id);
+      const st = isExamCurrentlyOpen(exam.id);
+      const timeText = (meta.startTime || meta.endTime)
+        ? `${meta.startTime ? meta.startTime.replace("T", " ") : "Ngay"} → ${meta.endTime ? meta.endTime.replace("T", " ") : "Không giới hạn"}`
+        : "Không giới hạn";
+      return `<tr>
+        <td><strong>${exam.code}</strong></td>
+        <td><strong>${exam.title}</strong></td>
+        <td>${exam.questions.length} câu</td>
+        <td><span class="status-badge ${st.open ? "status-online" : "status-offline"}">${st.open ? "Đang mở" : "Đã đóng"}</span></td>
+        <td style="font-size:12px">${timeText}</td>
+        <td style="display:flex;gap:5px;flex-wrap:wrap">
+          <button class="btn ${meta.isOpen ? "btn-danger" : "btn-emerald"} btn-sm" onclick="toggleExamOpenStatus('${exam.id}')">${meta.isOpen ? "🔒 Đóng" : "🔓 Mở"}</button>
+          <button class="btn btn-white btn-sm" onclick="openOriginalExamModal('${exam.id}')">📄 Đề gốc</button>
+          <button class="btn btn-primary btn-sm" onclick="currentExamId='${exam.id}'; jumpToEditExamQuestions()">✍️ Soạn</button>
+          <button class="btn btn-amber btn-sm" onclick="duplicateManagedExam('${exam.id}')">🧬 Nhân bản</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteManagedExam('${exam.id}')">🗑️</button>
+        </td>
+      </tr>`;
+    }).join("");
+  }
+
+  function openOriginalExamModal(examIdOverride) {
+    const exam = appData.exams.find(e => e.id === (examIdOverride || currentExamId));
+    if (!exam) return;
+    document.getElementById("originalExamModalTitle").textContent = `📄 Đề gốc: ${exam.title} (Mã ${exam.code})`;
+    const letters = ["A", "B", "C", "D"];
+    document.getElementById("originalExamModalContent").innerHTML = exam.questions.map((q, idx) => `
+      <div class="question-box" style="margin-bottom:10px">
+        <div class="math-content"><strong>Câu ${idx + 1}:</strong> ${renderMathHTML(q.text)}</div>
+        ${q.options ? `<div style="margin-top:6px;font-size:13px">${q.options.map((o, i) => `<div style="${i === q.correct ? "color:#065f46;font-weight:700" : ""}">${letters[i]}. ${renderMathHTML(o)} ${i === q.correct ? "✓" : ""}</div>`).join("")}</div>` : ""}
+        ${q.type === "tf" && q.subItems ? `<div style="margin-top:6px;font-size:13px">${q.subItems.map(s => `<div><strong>${s.label})</strong> ${renderMathHTML(s.text)} — <b>${s.answer || "?"}</b></div>`).join("")}</div>` : ""}
+        ${q.type === "short" ? `<div style="margin-top:6px;font-size:13px;color:#065f46"><strong>Đáp số:</strong> ${q.shortAnswer || "Chưa có"}</div>` : ""}
+        ${q.explain ? `<div style="margin-top:6px;font-size:12.5px;color:#475569"><em>Lời giải:</em> ${renderMathHTML(q.explain)}</div>` : ""}
+      </div>`).join("") || `<p style="color:var(--text-muted)">Đề chưa có câu hỏi nào.</p>`;
+    document.getElementById("originalExamModal").classList.add("open");
+  }
+
+  function jumpToEditExamQuestions() {
+    switchView("exams");
+    renderExamSelector();
+    showToast("✍️ Đã chuyển sang mục Soạn câu hỏi & Chi tiết đề!");
+  }
+
+  function duplicateManagedExam(examIdOverride) {
+    const src = appData.exams.find(e => e.id === (examIdOverride || currentExamId));
+    if (!src) return;
+    const copy = JSON.parse(JSON.stringify(src));
+    copy.id = "exam_" + Date.now();
+    copy.title = src.title + " (Bản sao)";
+    copy.code = String(Math.floor(101 + Math.random() * 890));
+    appData.exams.unshift(copy);
+    appData.examMeta[copy.id] = { ...getExamMeta(src.id) };
+    currentExamId = copy.id;
+    saveData(true);
+    renderExamSelector();
+    refreshExamManageView();
+    showToast(`🧬 Đã nhân bản đề "${src.title}"!`);
+  }
+
+  function deleteManagedExam(examIdOverride) {
+    if (appData.exams.length <= 1) { showToast("⚠️ Cần giữ lại ít nhất 1 bộ đề!"); return; }
+    const id = examIdOverride || currentExamId;
+    if (!confirm("Bạn chắc chắn muốn xóa đề thi này?")) return;
+    appData.exams = appData.exams.filter(e => e.id !== id);
+    delete appData.examMeta[id];
+    currentExamId = appData.exams[0]?.id || null;
+    saveData(true);
+    renderExamSelector();
+    refreshExamManageView();
+    showToast("🗑️ Đã xóa đề thi!");
+  }
+
+  /* Theo dõi học sinh đang làm bài & xử lý sự cố / Nộp bài thay */
+  function renderLiveMonitorTable() {
+    const tbody = document.getElementById("emLiveMonitorBody");
+    if (!tbody) return;
+    const sessions = appData.liveSessions || [];
+    if (sessions.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:18px">Chưa có học sinh nào đang làm bài.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = sessions.map((s, idx) => {
+      const answered = Object.keys(s.answers || {}).length;
+      const minsLeft = Math.max(0, Math.ceil((s.secondsLeft || 0) / 60));
+      const isTimeUp = (s.secondsLeft || 0) <= 0;
+      return `<tr>
+        <td><strong>${s.student}</strong></td>
+        <td>${s.className}</td>
+        <td>${s.examTitle}</td>
+        <td>${answered}/${s.totalQuestions} câu</td>
+        <td>${isTimeUp ? '<span style="color:#b91c1c;font-weight:700">Hết giờ</span>' : minsLeft + ' phút'}</td>
+        <td><span class="status-badge ${isTimeUp ? "status-offline" : "status-online"}">${isTimeUp ? "Chờ thu bài" : "Đang làm bài"}</span></td>
+        <td style="display:flex;gap:5px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" onclick="extendStudentTime(${idx}, 5)">+5p</button>
+          <button class="btn btn-amber btn-sm" onclick="forceSubmitStudent(${idx})">📨 Nộp bài thay</button>
+          <button class="btn btn-danger btn-sm" onclick="unlockAndRemoveSession(${idx})">↺ Mở khóa</button>
+        </td>
+      </tr>`;
+    }).join("");
+  }
+
+  function extendStudentTime(sessionIdx, minutes) {
+    const s = appData.liveSessions[sessionIdx];
+    if (!s) return;
+    s.secondsLeft = (s.secondsLeft || 0) + minutes * 60;
+    if (activePractice && activePractice.student === s.student && activePractice.className === s.className) {
+      activePractice.secondsLeft += minutes * 60;
+      updateTimerDisplay();
+    }
+    saveData(false);
+    renderLiveMonitorTable();
+    showToast(`⏱️ Đã cộng thêm ${minutes} phút cho ${s.student}!`);
+  }
+
+  function forceSubmitStudent(sessionIdx) {
+    const s = appData.liveSessions[sessionIdx];
+    if (!s) return;
+    const exam = appData.exams.find(e => e.id === s.examId);
+    if (!exam) return;
+    const graded = gradeStudentAnswers(exam, s.answers || {});
+    const nowMs = Date.now();
+    appData.scores.unshift({
+      timestamp: nowMs,
+      date: formatNowDate(nowMs),
+      student: s.student,
+      className: s.className,
+      examTitle: exam.title,
+      examId: exam.id,
+      correctCount: `${graded.earned.toFixed(2)}/${graded.max}`,
+      score: graded.score10,
+      note: (s.secondsLeft || 0) <= 0 ? "GV nộp thay (hết giờ)" : "GV nộp thay (chưa hết giờ)",
+      details: graded.details
+    });
+    appData.liveSessions.splice(sessionIdx, 1);
+    saveData(false);
+    renderLiveMonitorTable();
+    renderManagedScoresTable();
+    applyScoreTimeFilter();
+    showToast(`📨 Đã nộp bài thay cho ${s.student} (${graded.score10}đ)!`);
+  }
+
+  function forceSubmitAllInProgress() {
+    if (!appData.liveSessions || appData.liveSessions.length === 0) {
+      showToast("ℹ️ Không có học sinh nào đang làm bài.");
+      return;
+    }
+    if (!confirm(`Nộp bài thay cho toàn bộ ${appData.liveSessions.length} học sinh đang làm?`)) return;
+    while (appData.liveSessions.length > 0) forceSubmitStudent(0);
+  }
+
+  function unlockAndRemoveSession(sessionIdx) {
+    const s = appData.liveSessions[sessionIdx];
+    if (!s) return;
+    appData.liveSessions.splice(sessionIdx, 1);
+    saveData(false);
+    renderLiveMonitorTable();
+    showToast(`↺ Đã mở khóa làm lại cho ${s.student}!`);
+  }
+
+  function gradeStudentAnswers(exam, answersMap) {
+    let earned = 0, max = 0;
+    const letters = ["A", "B", "C", "D"];
+    const details = [];
+    exam.questions.forEach((q, idx) => {
+      if (q.type === "tf" && q.subItems) {
+        max += 1;
+        const userMap = answersMap[idx] || {};
+        let subCorrect = 0;
+        q.subItems.forEach((sub, sIdx) => { if (sub.answer && userMap[sIdx] === sub.answer) subCorrect++; });
+        earned += [0, 0.1, 0.25, 0.5, 1.0][subCorrect] || 0;
+        details.push({
+          num: idx + 1, text: q.text, isCorrect: subCorrect === 4,
+          chosen: q.subItems.map((s, sIdx) => `${s.label}=${userMap[sIdx] || "-"}`).join("; "),
+          correct: q.subItems.map(s => `${s.label}=${s.answer || "?"}`).join("; ")
+        });
+      } else if (q.type === "short") {
+        max += 1;
+        const u = String(answersMap[idx] || "").trim().replace(/\./g, ",");
+        const c = String(q.shortAnswer || "").trim().replace(/\./g, ",");
+        const ok = Boolean(c && u === c);
+        if (ok) earned += 1;
+        details.push({ num: idx + 1, text: q.text, isCorrect: ok, chosen: u || "(Trống)", correct: c || "?" });
+      } else if (q.options) {
+        max += 1;
+        const uIdx = answersMap[idx];
+        const ok = typeof q.correct === "number" && uIdx === q.correct;
+        if (ok) earned += 1;
+        details.push({
+          num: idx + 1, text: q.text, isCorrect: ok,
+          chosen: typeof uIdx === "number" ? letters[uIdx] : "(Trống)",
+          correct: typeof q.correct === "number" ? letters[q.correct] : "?"
+        });
+      }
+    });
+    return { earned, max, score10: max > 0 ? ((earned / max) * 10).toFixed(2) : "10.00", details };
+  }
+
+  function renderManagedScoresTable() {
+    const tbody = document.getElementById("emScoresBody");
+    if (!tbody) return;
+    if (appData.scores.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--text-muted);padding:18px">Chưa có kết quả nộp bài.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = appData.scores.map((row, idx) => `
+      <tr>
+        <td>${row.date}</td>
+        <td><strong>${row.student}</strong></td>
+        <td>${row.className}</td>
+        <td>${row.examTitle}</td>
+        <td>${row.correctCount}</td>
+        <td><strong style="color:var(--blue-accent)">${row.score}</strong></td>
+        <td style="font-size:12px;color:var(--text-muted)">${row.note || "Tự nộp"}</td>
+        <td><button class="btn btn-primary btn-sm" onclick="openStudentDetailModal(${idx})">🔍 Đúng / Sai</button></td>
+      </tr>`).join("");
+  }
+
+  function openStudentDetailModal(scoreIdx) {
+    const row = appData.scores[scoreIdx];
+    if (!row) return;
+    document.getElementById("studentDetailModalTitle").textContent = `🔍 Chi tiết bài làm: ${row.student} (Lớp ${row.className}) — ${row.score} điểm`;
+    const body = document.getElementById("studentDetailModalContent");
+    if (!row.details || row.details.length === 0) {
+      body.innerHTML = `<p style="color:var(--text-muted)">Lượt nộp này được lưu trước khi bật chi tiết câu đúng/sai.</p>`;
+    } else {
+      body.innerHTML = row.details.map(d => `
+        <div style="padding:10px 12px;margin-bottom:8px;border-radius:10px;border:1px solid ${d.isCorrect ? "#10b981" : "#ef4444"};background:${d.isCorrect ? "#ecfdf5" : "#fef2f2"}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <strong>Câu ${d.num}</strong>
+            <span style="font-weight:800;color:${d.isCorrect ? "#065f46" : "#991b1b"}">${d.isCorrect ? "✅ ĐÚNG" : "❌ SAI"}</span>
+          </div>
+          <div class="math-content" style="font-size:13.5px;margin:4px 0">${renderMathHTML(d.text)}</div>
+          <div style="font-size:12.5px">Học sinh chọn: <strong>${d.chosen}</strong> | Đáp án đúng: <strong>${d.correct}</strong></div>
+        </div>`).join("");
+    }
+    document.getElementById("studentDetailModal").classList.add("open");
+  }
+
+  // Ghi đè startPracticeSession để kiểm tra trạng thái Đóng/Mở đề & ghi nhận vào danh sách theo dõi
+  const _oldStartPracticeSession = startPracticeSession;
+  startPracticeSession = function() {
+    const selectedExamId = document.getElementById("practiceExamSelect").value;
+    const status = isExamCurrentlyOpen(selectedExamId);
+    if (!status.open) { showToast(`🔒 ${status.reason}`); return; }
+    _oldStartPracticeSession();
+    if (activePractice && activePractice.exam) {
+      appData.liveSessions = (appData.liveSessions || []).filter(s => !(s.student === activePractice.student && s.className === activePractice.className && s.examId === activePractice.exam.id));
+      appData.liveSessions.unshift({
+        student: activePractice.student, className: activePractice.className,
+        examId: activePractice.exam.id, examTitle: activePractice.exam.title,
+        totalQuestions: activePractice.exam.questions.length,
+        answers: activePractice.answers, secondsLeft: activePractice.secondsLeft
+      });
+      saveData(false);
+    }
+  };
+
+  // Gắn tiêu đề & tự refresh khi mở tab Quản lý thi
+  VIEW_TITLES.exammanage = "Quản lý thi • Đóng/Mở đề • Theo dõi • Nộp thay • Đúng/Sai";
+  const _oldSwitchViewEM = switchView;
+  switchView = function(viewName) {
+    _oldSwitchViewEM(viewName);
+    if (viewName === "exammanage") refreshExamManageView();
+  };
+/* ===== QUẢN LÝ THI: LINK/QR, THANG ĐIỂM PHẦN, XÁO TRỘN PHẦN & CHỐNG VI PHẠM ===== */
+  function ensureExamConfig(examId) {
+    if (!appData.examMeta) appData.examMeta = {};
+    if (!appData.examMeta[examId]) appData.examMeta[examId] = { isOpen: true, startTime: "", endTime: "" };
+    const meta = appData.examMeta[examId];
+    if (!meta.scoringScale) meta.scoringScale = { p1: 3, p2: 4, p3: 3, p4: 0 };
+    if (!meta.antiCheat) {
+      meta.antiCheat = {
+        rule1Tab: true,
+        rule2Fullscreen: false,
+        rule3NoCopy: true,
+        rule4ShuffleByPart: true,
+        rule5WarnLog: true,
+        maxViolations: 3
+      };
+    }
+    return meta;
+  }
+
+  // 1. Chia sẻ Link / Mã QR khi mở đề thi
+  function copyManagedExamShareLink(examIdOverride) {
+    const id = examIdOverride || currentExamId;
+    if (!id) return;
+    const link = `${CURRENT_SITE_URL}?mode=student&exam=${encodeURIComponent(id)}`;
+    navigator.clipboard?.writeText(link)
+      .then(() => showToast("📋 Đã sao chép Link đề thi để chia sẻ!"))
+      .catch(() => prompt("Sao chép link đề thi:", link));
+  }
+
+  function openManagedExamQR(examIdOverride) {
+    const id = examIdOverride || currentExamId;
+    const exam = appData.exams.find(e => e.id === id);
+    if (!exam) return;
+    const link = `${CURRENT_SITE_URL}?mode=student&exam=${encodeURIComponent(exam.id)}&code=${encodeURIComponent(exam.code)}`;
+    openQRModal(`📲 Mã QR Đề thi (Mã ${exam.code})`, "Học sinh quét mã để vào thi ngay", link, exam.title, link, `QR_De_Thi_${exam.code}.png`);
+  }
+
+  // 2. Tải & Lưu thang điểm từng phần + cấu hình chống vi phạm
+  function loadManagedExamExtraUI() {
+    if (!currentExamId) return;
+    const meta = ensureExamConfig(currentExamId);
+    const s = meta.scoringScale;
+    ["p1", "p2", "p3", "p4"].forEach((k, i) => {
+      const el = document.getElementById(`emScaleP${i + 1}`);
+      if (el) el.value = s[k];
+    });
+    const total = Number(s.p1) + Number(s.p2) + Number(s.p3) + Number(s.p4);
+    const note = document.getElementById("emScaleTotalNote");
+    if (note) note.textContent = `Tổng thang điểm: ${total.toFixed(2)} điểm${Math.abs(total - 10) < 0.01 ? " ✅" : " (Nên điều chỉnh bằng 10.00)"}`;
+
+    const ac = meta.antiCheat;
+    const setChk = (id, val) => { const el = document.getElementById(id); if (el) el.checked = Boolean(val); };
+    setChk("acRule1", ac.rule1Tab);
+    setChk("acRule2", ac.rule2Fullscreen);
+    setChk("acRule3", ac.rule3NoCopy);
+    setChk("acRule4", ac.rule4ShuffleByPart);
+    setChk("acRule5", ac.rule5WarnLog);
+    const maxEl = document.getElementById("emMaxViolations");
+    if (maxEl) maxEl.value = ac.maxViolations || 3;
+  }
+
+  function saveManagedExamScoringScale() {
+    if (!currentExamId) return;
+    const meta = ensureExamConfig(currentExamId);
+    meta.scoringScale = {
+      p1: parseFloat(document.getElementById("emScaleP1")?.value) || 0,
+      p2: parseFloat(document.getElementById("emScaleP2")?.value) || 0,
+      p3: parseFloat(document.getElementById("emScaleP3")?.value) || 0,
+      p4: parseFloat(document.getElementById("emScaleP4")?.value) || 0
+    };
+    saveData(true);
+    loadManagedExamExtraUI();
+    showToast("💾 Đã lưu thang điểm từng phần!");
+  }
+
+  function saveManagedAntiCheat() {
+    if (!currentExamId) return;
+    const meta = ensureExamConfig(currentExamId);
+    meta.antiCheat = {
+      rule1Tab: document.getElementById("acRule1")?.checked || false,
+      rule2Fullscreen: document.getElementById("acRule2")?.checked || false,
+      rule3NoCopy: document.getElementById("acRule3")?.checked || false,
+      rule4ShuffleByPart: document.getElementById("acRule4")?.checked || false,
+      rule5WarnLog: document.getElementById("acRule5")?.checked || false,
+      maxViolations: Math.max(1, parseInt(document.getElementById("emMaxViolations")?.value, 10) || 3)
+    };
+    saveData(true);
+    showToast("🛡️ Đã lưu cấu hình chống vi phạm khi thi!");
+  }
+
+  // 3. Xáo trộn câu hỏi theo từng phần (giữ nguyên thứ tự Phần 1 -> 2 -> 3 -> 4)
+  function shuffleQuestionsByParts(questions) {
+    const p1 = [], p2 = [], p3 = [], p4 = [];
+    questions.forEach(q => {
+      const part = q.part || (q.type === "tf" ? 2 : q.type === "short" ? 3 : q.type === "essay" ? 4 : 1);
+      if (part === 1) {
+        if (q.options && q.options.length === 4) {
+          const mixed = shuffleArray(q.options.map((text, i) => ({ text, isCorrect: i === q.correct })));
+          p1.push({ ...q, options: mixed.map(x => x.text), correct: mixed.findIndex(x => x.isCorrect) });
+        } else p1.push({ ...q });
+      } else if (part === 2) {
+        p2.push({
+          ...q,
+          subItems: q.subItems ? shuffleArray(q.subItems).map((s, i) => ({ ...s, label: ["a", "b", "c", "d"][i] })) : []
+        });
+      } else if (part === 3) p3.push({ ...q });
+      else p4.push({ ...q });
+    });
+    return [...shuffleArray(p1), ...shuffleArray(p2), ...shuffleArray(p3), ...shuffleArray(p4)];
+  }
+
+  function shuffleManagedExamByParts(examIdOverride) {
+    const exam = appData.exams.find(e => e.id === (examIdOverride || currentExamId));
+    if (!exam || exam.questions.length === 0) { showToast("⚠️ Không có câu hỏi để xáo trộn!"); return; }
+    exam.questions = shuffleQuestionsByParts(exam.questions);
+    saveData(true);
+    renderCurrentExamPaper();
+    showToast("🔀 Đã xáo trộn câu hỏi theo từng phần!");
+  }
+
+  // 4. Thực thi chống vi phạm khi học sinh đang làm bài
+  let activeExamViolations = 0;
+  let currentAntiCheat = null;
+
+  function recordAntiCheatViolation(reason) {
+    if (!currentAntiCheat || document.getElementById("practiceActiveArea")?.style.display !== "block") return;
+    activeExamViolations++;
+    const limit = currentAntiCheat.maxViolations || 3;
+    if (currentAntiCheat.rule5WarnLog) {
+      showToast(`⚠️ Vi phạm lần ${activeExamViolations}/${limit}: ${reason}`);
+    }
+    if (activeExamViolations >= limit) {
+      alert(`🚫 Bạn đã vi phạm ${activeExamViolations}/${limit} lần (${reason}). Hệ thống tự động thu bài!`);
+      submitPracticeSession();
+    }
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && currentAntiCheat?.rule1Tab) recordAntiCheatViolation("Rời khỏi tab làm bài");
+  });
+  document.addEventListener("contextmenu", (e) => {
+    if (currentAntiCheat?.rule3NoCopy && document.getElementById("practiceActiveArea")?.style.display === "block") {
+      e.preventDefault();
+      recordAntiCheatViolation("Nhấn chuột phải");
+    }
+  });
+  document.addEventListener("copy", (e) => {
+    if (currentAntiCheat?.rule3NoCopy && document.getElementById("practiceActiveArea")?.style.display === "block") {
+      e.preventDefault();
+      recordAntiCheatViolation("Sao chép đề thi");
+    }
+  });
+
+  // Tự động kích hoạt khi chọn đề trong Quản lý thi
+  const _prevRenderManagedControls = renderManagedExamControls;
+  renderManagedExamControls = function() {
+    _prevRenderManagedControls();
+    loadManagedExamExtraUI();
+  };
+/* ===== PHÂN QUYỀN: BỘ ĐỀ ĐANG MỞ CHỈ GIÁO VIÊN XEM & CHỈNH SỬA ===== */
+  function isCurrentUserTeacher() {
+    // 1. Nếu URL có ?mode=student -> chắc chắn là học sinh
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("mode") === "student") return false;
+    // 2. Dùng biến quyền giáo viên hiện có của hệ thống (mặc định true nếu là GV mở trực tiếp)
+    if (typeof isTeacherMode !== "undefined") return Boolean(isTeacherMode);
+    return localStorage.getItem("userRole") !== "student";
+  }
+
+  function applyExamTeacherOnlyAccess() {
+    const isTeacher = isCurrentUserTeacher();
+    document.body.classList.toggle("role-student", !isTeacher);
+
+    const lockedBox = document.getElementById("teacherOnlyExamsLocked");
+    const contentBox = document.getElementById("teacherOnlyExamsContent");
+    if (lockedBox) lockedBox.style.display = isTeacher ? "none" : "block";
+    if (contentBox) contentBox.style.display = isTeacher ? "block" : "none";
+
+    // Nếu không phải giáo viên mà đang đứng ở tab exams/exammanage thì đẩy về practice
+    if (!isTeacher) {
+      const activeView = document.querySelector(".view-section.active")?.id;
+      if (activeView === "view-exams" || activeView === "view-exammanage") {
+        switchView("practice");
+      }
+    }
+  }
+
+  // Chặn trong switchView: không cho học sinh mở tab Đề thi & Trình chiếu
+  const _origSwitchViewGuard = switchView;
+  switchView = function(viewName) {
+    if ((viewName === "exams" || viewName === "exammanage") && !isCurrentUserTeacher()) {
+      showToast("🔒 Chỉ Giáo viên mới có quyền xem và chỉnh sửa bộ đề đang mở!");
+      applyExamTeacherOnlyAccess();
+      return;
+    }
+    _origSwitchViewGuard(viewName);
+    if (viewName === "exams") applyExamTeacherOnlyAccess();
+  };
+
+  // Chặn mọi thao tác chỉnh sửa / xáo trộn / đóng mở đề nếu không phải Giáo viên
+  ["selectExam", "toggleExamOpenStatus", "shuffleCurrentExamByParts", "saveExamScoringScale", "saveExamAntiCheatSettings", "deleteManagedExam", "duplicateManagedExam"].forEach(fnName => {
+    const orig = window[fnName];
+    if (typeof orig === "function") {
+      window[fnName] = function(...args) {
+        if (!isCurrentUserTeacher()) {
+          showToast("🔒 Bạn không có quyền chỉnh sửa bộ đề!");
+          return;
+        }
+        return orig.apply(this, args);
+      };
+    }
+  });
+
+  // Tự động kiểm tra quyền ngay khi tải trang
+  window.addEventListener("load", () => {
+    setTimeout(applyExamTeacherOnlyAccess, 100);
+  });
+/* ===== CHỈ CHO PHÉP THÍ SINH GIẢI CÁC ĐỀ ĐƯỢC GIÁO VIÊN CHIA SẺ ===== */
+
+  // 1. Đánh dấu trạng thái chia sẻ của đề (mặc định: false cho đến khi GV bấm Chia sẻ/Lấy Link/QR)
+  function isExamSharedToStudents(examId) {
+    const meta = ensureExamConfig(examId);
+    return Boolean(meta.isShared);
+  }
+
+  function toggleExamSharedStatus(examIdOverride) {
+    const id = examIdOverride || currentExamId;
+    if (!id) return;
+    const meta = ensureExamConfig(id);
+    meta.isShared = !meta.isShared;
+    saveData(true);
+    syncSharedButtonUI();
+    filterPracticeDropdownToSharedExams();
+    showToast(meta.isShared ? "🌐 Đã CHIA SẺ đề thi cho thí sinh!" : "🔒 Đã THU HỒI chia sẻ đề thi!");
+  }
+
+  function syncSharedButtonUI() {
+    const btn = document.getElementById("emToggleShareBtn");
+    if (!btn || !currentExamId) return;
+    const shared = isExamSharedToStudents(currentExamId);
+    btn.textContent = shared ? "🌐 Đang chia sẻ cho thí sinh" : "🔒 Chưa chia sẻ (Bấm để chia sẻ)";
+    btn.className = shared ? "btn btn-emerald btn-sm" : "btn btn-white btn-sm";
+  }
+
+  // 2. Tự động bật cờ isShared = true khi GV bấm Sao chép Link hoặc Mở Mã QR
+  const _origCopyShareLink = copyManagedExamShareLink;
+  copyManagedExamShareLink = function(examIdOverride) {
+    const id = examIdOverride || currentExamId;
+    if (id) {
+      ensureExamConfig(id).isShared = true;
+      saveData(true);
+      syncSharedButtonUI();
+      filterPracticeDropdownToSharedExams();
+    }
+    _origCopyShareLink(id);
+  };
+
+  const _origOpenManagedQR = openManagedExamQR;
+  openManagedExamQR = function(examIdOverride) {
+    const id = examIdOverride || currentExamId;
+    if (id) {
+      ensureExamConfig(id).isShared = true;
+      saveData(true);
+      syncSharedButtonUI();
+      filterPracticeDropdownToSharedExams();
+    }
+    _origOpenManagedQR(id);
+  };
+
+  // 3. Lọc danh sách đề trong "Phòng Thi thử & Giải bài Toán trực tiếp"
+  function filterPracticeDropdownToSharedExams() {
+    const sel = document.getElementById("practiceExamSelect");
+    const alertBox = document.getElementById("practiceNoSharedAlert");
+    if (!sel) return;
+
+    const isTeacher = (typeof isCurrentUserTeacher === "function") ? isCurrentUserTeacher() : false;
+    const allowedExams = appData.exams.filter(e => {
+      if (isTeacher) return true; // Giáo viên xem được toàn bộ
+      const shared = isExamSharedToStudents(e.id);
+      const openSt = isExamCurrentlyOpen(e.id);
+      return shared && openSt.open; // Thí sinh chỉ thấy đề đã chia sẻ & đang mở
+    });
+
+    sel.innerHTML = "";
+    if (allowedExams.length === 0) {
+      sel.disabled = true;
+      if (alertBox) alertBox.style.display = "block";
+    } else {
+      sel.disabled = false;
+      if (alertBox) alertBox.style.display = "none";
+      allowedExams.forEach(e => {
+        const meta = ensureExamConfig(e.id);
+        const tag = isTeacher && !meta.isShared ? " [Chưa chia sẻ]" : "";
+        sel.add(new Option(`${e.title} (Mã ${e.code})${tag}`, e.id));
+      });
+    }
+  }
+
+  // 4. Chặn trực tiếp khi thí sinh bấm Bắt đầu làm bài
+  const _origStartPracticeGuard = startPracticeSession;
+  startPracticeSession = function() {
+    const sel = document.getElementById("practiceExamSelect");
+    const examId = sel ? sel.value : null;
+    if (!examId) {
+      showToast("🔒 Hiện chưa có đề thi nào được Giáo viên chia sẻ!");
+      return;
+    }
+    const isTeacher = (typeof isCurrentUserTeacher === "function") ? isCurrentUserTeacher() : false;
+    if (!isTeacher && !isExamSharedToStudents(examId)) {
+      showToast("🔒 Đề thi này chưa được Giáo viên chia sẻ cho thí sinh!");
+      return;
+    }
+    _origStartPracticeGuard();
+  };
+
+  // Đồng bộ tự động khi mở tab Quản lý thi hoặc Phòng Thi thử
+  const _origRenderManagedControlsShared = renderManagedExamControls;
+  renderManagedExamControls = function() {
+    _origRenderManagedControlsShared();
+    syncSharedButtonUI();
+  };
+
+  const _origSwitchViewShared = switchView;
+  switchView = function(viewName) {
+    _origSwitchViewShared(viewName);
+    if (viewName === "practice") filterPracticeDropdownToSharedExams();
+  };
   window.addEventListener("load", initApp);
 </script>
 </body>
