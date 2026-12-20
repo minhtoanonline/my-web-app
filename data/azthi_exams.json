@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797762792780,
+  "updatedAt": 1797762872118,
   "teacherName": "THẦY/CÔ GIÁO TOÁN TRƯỜNG TRẦN VĂN LẮM",
   "autoShuffleMcq": true,
   "classes": [
@@ -200,6 +200,272 @@
     }
   ],
   "exams": [
+    {
+      "id": "exam_1797762870739",
+      "title": "ĐỀ CƯƠNG THAM KHẢO 1 EZTHI TOÁN 6",
+      "duration": 60,
+      "code": "827",
+      "questions": [
+        {
+          "id": "q_mcq_1797762870738_0",
+          "type": "mcq",
+          "part": 1,
+          "text": "Cho tập hợp $A = \\{x \\in \\mathbb{N} \\mid 5 < x \\le 10\\}$. Tập hợp $A$ viết dưới dạng liệt kê các phần tử là:",
+          "options": [
+            "$A = \\{6; 7; 8; 9\\}$",
+            "$A = \\{5; 6; 7; 8; 9; 10\\}$",
+            "$A = \\{6; 7; 8; 9; 10\\}$",
+            "$A = \\{5; 6; 7; 8; 9\\}$"
+          ],
+          "correct": 2,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762870738_1",
+          "type": "mcq",
+          "part": 1,
+          "text": "Kết quả của phép tính $3^4 \\cdot 3^2$ dưới dạng một lũy thừa là:",
+          "options": [
+            "$3^8$",
+            "$3^6$",
+            "$9^6$",
+            "$9^8$"
+          ],
+          "correct": 1,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762870738_2",
+          "type": "mcq",
+          "part": 1,
+          "text": "Trong các số sau đây: $124; 235; 340; 567$, số nào chia hết cho cả $2$ và $5$?",
+          "options": [
+            "$124$",
+            "$235$",
+            "$340$",
+            "$567$"
+          ],
+          "correct": 2,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762870738_3",
+          "type": "mcq",
+          "part": 1,
+          "text": "Tập hợp tất cả các số nguyên tố nhỏ hơn $10$ là:",
+          "options": [
+            "$\\{1; 2; 3; 5; 7\\}$",
+            "$\\{2; 3; 5; 7\\}$",
+            "$\\{3; 5; 7; 9\\}$",
+            "$\\{2; 3; 5; 7; 9\\}$"
+          ],
+          "correct": 1,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762870738_4",
+          "type": "mcq",
+          "part": 1,
+          "text": "Kết quả của phép tính $(-15) + (-25)$ bằng:",
+          "options": [
+            "$-40$",
+            "$40$",
+            "$-10$",
+            "$10$"
+          ],
+          "correct": 0,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762870738_5",
+          "type": "mcq",
+          "part": 1,
+          "text": "Số đối của số nguyên $-35$ là:",
+          "options": [
+            "$-35$",
+            "$35$",
+            "$53$",
+            "$-53$"
+          ],
+          "correct": 1,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762870738_6",
+          "type": "mcq",
+          "part": 1,
+          "text": "Sắp xếp các số nguyên sau theo thứ tự tăng dần: $-7; 0; 5; -12; 2$",
+          "options": [
+            "$-12; -7; 0; 2; 5$",
+            "$5; 2; 0; -7; -12$",
+            "$-7; -12; 0; 2; 5$",
+            "$0; 2; 5; -7; -12$"
+          ],
+          "correct": 0,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762870738_7",
+          "type": "mcq",
+          "part": 1,
+          "text": "Kết quả của phép tính $(-6) \\cdot (-15)$ bằng:",
+          "options": [
+            "$-90$",
+            "$90$",
+            "$-21$",
+            "$21$"
+          ],
+          "correct": 1,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762870738_8",
+          "type": "mcq",
+          "part": 1,
+          "text": "Trong các hình dưới đây, hình nào có $4$ cạnh bằng nhau và $4$ góc vuông?",
+          "options": [
+            "Hình chữ nhật",
+            "Hình thoi",
+            "Hình vuông",
+            "Hình bình hành"
+          ],
+          "correct": 2,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762870738_9",
+          "type": "mcq",
+          "part": 1,
+          "text": "Hình tam giác đều cạnh $6\\text{ cm}$ có chu vi bằng:",
+          "options": [
+            "$12\\text{ cm}$",
+            "$18\\text{ cm}$",
+            "$24\\text{ cm}$",
+            "$36\\text{ cm}$"
+          ],
+          "correct": 1,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762870738_10",
+          "type": "mcq",
+          "part": 1,
+          "text": "Hình nào sau đây KHÔNG có tâm đối xứng?",
+          "options": [
+            "Hình chữ nhật",
+            "Hình thoi",
+            "Hình bình hành",
+            "Tam giác đều"
+          ],
+          "correct": 3,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762870738_11",
+          "type": "mcq",
+          "part": 1,
+          "text": "Số trục đối xứng của hình chữ nhật là:",
+          "options": [
+            "$1$",
+            "$2$",
+            "$3$",
+            "$4$\n\nPHẦN II. Đúng sai"
+          ],
+          "correct": 1,
+          "explain": ""
+        },
+        {
+          "id": "q_tf_1797762870739_12",
+          "type": "tf",
+          "part": 2,
+          "text": "Cho hai số tự nhiên $a = 12$ và $b = 18$, cùng phép tính trên tập hợp số nguyên $A = 18 - (-12)$. Các phát biểu sau đúng hay sai?",
+          "subItems": [
+            {
+              "label": "a",
+              "text": "$\\text{ƯCLN}(12, 18) = 6$",
+              "answer": "Đ"
+            },
+            {
+              "label": "b",
+              "text": "$\\text{BCNN}(12, 18) = 36$",
+              "answer": "Đ"
+            },
+            {
+              "label": "c",
+              "text": "Giá trị của biểu thức $A = 18 - (-12)$ bằng $6$",
+              "answer": "S"
+            },
+            {
+              "label": "d",
+              "text": "Số $30$ là bội chung của $12$ và $18$",
+              "answer": "S"
+            }
+          ],
+          "explain": ""
+        },
+        {
+          "id": "q_tf_1797762870739_13",
+          "type": "tf",
+          "part": 2,
+          "text": "Cho các chữ cái in hoa: $\\text{H}, \\text{I}, \\text{N}, \\text{O}, \\text{X}$ và thông tin thời tiết: nhiệt độ lúc $6$ giờ sáng tại đỉnh Mẫu Sơn là $-2^\\circ\\text{C}$, đến $12$ giờ trưa nhiệt độ tăng thêm $5^\\circ\\text{C}$. Các phát biểu sau đúng hay sai?",
+          "subItems": [
+            {
+              "label": "a",
+              "text": "Chữ cái $\\text{N}$ là hình có trục đối xứng",
+              "answer": "S"
+            },
+            {
+              "label": "b",
+              "text": "Các chữ cái $\\text{H}, \\text{I}, \\text{O}, \\text{X}$ đều vừa có trục đối xứng vừa có tâm đối xứng",
+              "answer": "Đ"
+            },
+            {
+              "label": "c",
+              "text": "Nhiệt độ lúc $12$ giờ trưa tại đỉnh Mẫu Sơn là $3^\\circ\\text{C}$",
+              "answer": "Đ"
+            },
+            {
+              "label": "d",
+              "text": "Nếu đến $18$ giờ tối cùng ngày nhiệt độ giảm đi $4^\\circ\\text{C}$ so với lúc $12$ giờ trưa thì nhiệt độ lúc $18$ giờ là $-1^\\circ\\text{C}$\n\nPHẦN III. TRẢ LỜI NGẮN",
+              "answer": "Đ"
+            }
+          ],
+          "explain": ""
+        },
+        {
+          "id": "q_sh_1797762870739_14",
+          "type": "short",
+          "part": 3,
+          "text": "Tập hợp $A = \\{x \\in \\mathbb{Z} \\mid -3 < x \\le 3\\}$ có bao nhiêu phần tử?",
+          "shortAnswer": "6",
+          "explain": ""
+        },
+        {
+          "id": "q_sh_1797762870739_15",
+          "type": "short",
+          "part": 3,
+          "text": "Cho hình chữ nhật $ABCD$ có $AB = 8\\text{ cm}$, $BC = 6\\text{ cm}$ và $AC = 10\\text{ cm}$. Tính tổng độ dài $DC + AD + BD$ (đơn vị: $\\text{cm}$).",
+          "shortAnswer": "24",
+          "explain": ""
+        },
+        {
+          "id": "q_sh_1797762870739_16",
+          "type": "short",
+          "part": 3,
+          "text": "Tìm giá trị của biểu thức $M = 20 \\cdot 36 + 20 \\cdot 64$.",
+          "shortAnswer": "2000",
+          "explain": ""
+        },
+        {
+          "id": "q_sh_1797762870739_17",
+          "type": "short",
+          "part": 3,
+          "text": "Một cửa hàng nhập $50$ chiếc ba lô với giá $120\\,000$ đồng/chiếc. Ngày đầu bán $30$ chiếc với giá $150\\,000$ đồng/chiếc; ngày hôm sau bán $15$ chiếc với giá $110\\,000$ đồng/chiếc; số còn lại thanh lý với giá $90\\,000$ đồng/chiếc. Hỏi sau khi bán hết $50$ chiếc ba lô, cửa hàng lãi bao nhiêu nghìn đồng?",
+          "shortAnswer": "600",
+          "explain": ""
+        }
+      ]
+    },
     {
       "id": "exam_1797762767713",
       "title": "ĐỀ CƯƠNG THAM KHẢO 2 EZTHI TOÁN 6",
