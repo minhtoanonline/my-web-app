@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797757658132,
+  "updatedAt": 1797762768956,
   "teacherName": "THẦY/CÔ GIÁO TOÁN TRƯỜNG TRẦN VĂN LẮM",
   "autoShuffleMcq": true,
   "classes": [
@@ -200,6 +200,272 @@
     }
   ],
   "exams": [
+    {
+      "id": "exam_1797762767713",
+      "title": "ĐỀ CƯƠNG THAM KHẢO 2 EZTHI TOÁN 6",
+      "duration": 60,
+      "code": "472",
+      "questions": [
+        {
+          "id": "q_mcq_1797762767711_0",
+          "type": "mcq",
+          "part": 1,
+          "text": "Kết quả của phép tính $2^3 \\cdot 2^2$ dưới dạng một lũy thừa là:",
+          "options": [
+            "$2^5$",
+            "$2^6$",
+            "$4^5$",
+            "$4^6$"
+          ],
+          "correct": 0,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762767712_1",
+          "type": "mcq",
+          "part": 1,
+          "text": "Số nào sau đây là số nguyên tố?",
+          "options": [
+            "$7$",
+            "$39$",
+            "$35$",
+            "$21$"
+          ],
+          "correct": 0,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762767712_2",
+          "type": "mcq",
+          "part": 1,
+          "text": "Tập hợp các số nguyên được ký hiệu là:",
+          "options": [
+            "$\\mathbb{N}$",
+            "$\\mathbb{N}^*$",
+            "$\\mathbb{Z}$",
+            "$\\mathbb{P}$"
+          ],
+          "correct": 2,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762767712_3",
+          "type": "mcq",
+          "part": 1,
+          "text": "Số đối của số nguyên $-12$ là:",
+          "options": [
+            "$21$",
+            "$12$",
+            "$-12$",
+            "$-21$"
+          ],
+          "correct": 1,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762767712_4",
+          "type": "mcq",
+          "part": 1,
+          "text": "Sắp xếp các số nguyên $-5; 3; 0; -9; 4$ theo thứ tự giảm dần là:",
+          "options": [
+            "$-9; -5; 0; 3; 4$",
+            "$4; 3; 0; -5; -9$",
+            "$4; 3; 0; -9; -5$",
+            "$0; 3; 4; -5; -9$"
+          ],
+          "correct": 1,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762767712_5",
+          "type": "mcq",
+          "part": 1,
+          "text": "Kết quả của phép tính $(-4) \\cdot (-15)$ là:",
+          "options": [
+            "$60$",
+            "$-60$",
+            "$-19$",
+            "$19$"
+          ],
+          "correct": 0,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762767712_6",
+          "type": "mcq",
+          "part": 1,
+          "text": "Trong tập hợp số nguyên $\\mathbb{Z}$, tất cả các ước của $-8$ là:",
+          "options": [
+            "$\\{1; 2; 4; 8\\}$",
+            "$\\{-8; -4; -2; -1\\}$",
+            "$\\{-8; -4; -2; -1; 1; 2; 4; 8\\}$",
+            "$\\{0; \\pm 8; \\pm 16; \\dots\\}$"
+          ],
+          "correct": 2,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762767712_7",
+          "type": "mcq",
+          "part": 1,
+          "text": "Một hình tam giác đều có:",
+          "options": [
+            "Ba cạnh bằng nhau, ba góc bằng nhau và bằng $60^\\circ$",
+            "Ba cạnh khác nhau và ba góc bằng nhau",
+            "Hai cạnh bằng nhau và một góc vuông",
+            "Ba góc vuông"
+          ],
+          "correct": 0,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762767712_8",
+          "type": "mcq",
+          "part": 1,
+          "text": "Hình vuông có đặc điểm nào sau đây?",
+          "options": [
+            "Có bốn cạnh bằng nhau và bốn góc vuông",
+            "Có hai cạnh bằng nhau và bốn góc nhọn",
+            "Có bốn cạnh khác nhau và bốn góc vuông",
+            "Có ba cạnh bằng nhau và ba góc bằng nhau"
+          ],
+          "correct": 0,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762767712_9",
+          "type": "mcq",
+          "part": 1,
+          "text": "Hình chữ nhật có đặc điểm nào sau đây?",
+          "options": [
+            "$4$ cạnh bằng nhau",
+            "$4$ góc vuông và $2$ cặp cạnh đối diện bằng nhau",
+            "$3$ góc vuông",
+            "Các cạnh đối không bằng nhau"
+          ],
+          "correct": 1,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762767712_10",
+          "type": "mcq",
+          "part": 1,
+          "text": "Số trục đối xứng của một tam giác cân (không đều) là:",
+          "options": [
+            "$1$",
+            "$2$",
+            "$3$",
+            "$4$"
+          ],
+          "correct": 0,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762767712_11",
+          "type": "mcq",
+          "part": 1,
+          "text": "Trong các hình sau đây, hình nào KHÔNG có tâm đối xứng?",
+          "options": [
+            "Hình vuông",
+            "Hình chữ nhật",
+            "Hình bình hành",
+            "Hình tam giác đều\n\nPHẦN II. Đúng sai"
+          ],
+          "correct": 3,
+          "explain": ""
+        },
+        {
+          "id": "q_tf_1797762767712_12",
+          "type": "tf",
+          "part": 2,
+          "text": "Cho số $19$ viết trong hệ La Mã và bảng nhiệt độ đo được lúc $7$ giờ sáng tại Sa Pa trong $4$ ngày liên tiếp: Thứ Hai ($2^\\circ\\text{C}$), Thứ Ba ($-1^\\circ\\text{C}$), Thứ Tư ($-3^\\circ\\text{C}$), Thứ Năm ($0^\\circ\\text{C}$). Các phát biểu sau đúng hay sai?",
+          "subItems": [
+            {
+              "label": "a",
+              "text": "Số $19$ được biểu diễn bằng hệ chữ số La Mã là $\\text{XIX}$",
+              "answer": "Đ"
+            },
+            {
+              "label": "b",
+              "text": "Trong $4$ ngày trên, ngày Thứ Hai có nhiệt độ cao nhất",
+              "answer": "Đ"
+            },
+            {
+              "label": "c",
+              "text": "Nhiệt độ ngày Thứ Ba thấp hơn nhiệt độ ngày Thứ Tư",
+              "answer": "S"
+            },
+            {
+              "label": "d",
+              "text": "Chênh lệch nhiệt độ giữa ngày cao nhất và ngày thấp nhất là $5^\\circ\\text{C}$",
+              "answer": "Đ"
+            }
+          ],
+          "explain": ""
+        },
+        {
+          "id": "q_tf_1797762767713_13",
+          "type": "tf",
+          "part": 2,
+          "text": "Cho một hình tam giác đều có độ dài một cạnh bằng $6\\text{ cm}$ và các chữ cái in hoa $\\text{H}, \\text{N}, \\text{M}, \\text{A}$. Các phát biểu sau đúng hay sai?",
+          "subItems": [
+            {
+              "label": "a",
+              "text": "Chu vi của hình tam giác đều đó bằng $18\\text{ cm}$",
+              "answer": "Đ"
+            },
+            {
+              "label": "b",
+              "text": "Hình tam giác đều có đúng $1$ trục đối xứng",
+              "answer": "S"
+            },
+            {
+              "label": "c",
+              "text": "Trong các chữ cái $\\text{H}, \\text{N}, \\text{M}, \\text{A}$, chỉ có chữ $\\text{H}$ vừa có trục đối xứng vừa có tâm đối xứng",
+              "answer": "Đ"
+            },
+            {
+              "label": "d",
+              "text": "Chữ cái $\\text{N}$ có tâm đối xứng nhưng không có trục đối xứng\n\nPHẦN III. TRẢ LỜI NGẮN",
+              "answer": "Đ"
+            }
+          ],
+          "explain": ""
+        },
+        {
+          "id": "q_sh_1797762767713_14",
+          "type": "short",
+          "part": 3,
+          "text": "Tập hợp $A = \\{x \\in \\mathbb{Z} \\mid -5 \\le x \\le 2\\}$ có bao nhiêu phần tử?",
+          "shortAnswer": "8",
+          "explain": ""
+        },
+        {
+          "id": "q_sh_1797762767713_15",
+          "type": "short",
+          "part": 3,
+          "text": "Cho hình vuông $AMBN$ có $AM = 5\\text{ cm}$ và đường chéo $AB = 10\\text{ cm}$. Tính tổng độ dài $MB + BN + NA + MN$ (đơn vị: $\\text{cm}$).",
+          "shortAnswer": "25",
+          "explain": ""
+        },
+        {
+          "id": "q_sh_1797762767713_16",
+          "type": "short",
+          "part": 3,
+          "text": "Tính giá trị của biểu thức $N = 10 \\cdot 25 + 10 \\cdot 75$.",
+          "shortAnswer": "1000",
+          "explain": ""
+        },
+        {
+          "id": "q_sh_1797762767713_17",
+          "type": "short",
+          "part": 3,
+          "text": "Một người có số dư ban đầu trong tài khoản là $2\\,000\\,000$ đồng. Trong ngày người đó thực hiện $5$ giao dịch: rút $1\\,500\\,000$ đồng; nhận chuyển khoản $800\\,000$ đồng; thanh toán hóa đơn $650\\,000$ đồng; nhận hoàn trả $350\\,000$ đồng; thanh toán mua hàng $1\\,200\\,000$ đồng. Hỏi người đó cần nạp thêm bao nhiêu nghìn đồng để số dư tài khoản đạt $1\\,000\\,000$ đồng?",
+          "shortAnswer": "1200",
+          "explain": ""
+        }
+      ]
+    },
     {
       "id": "exam_1797651026855",
       "title": "RÈN LUYỆN CKI",
