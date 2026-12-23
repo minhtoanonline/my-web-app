@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797774915907,
+  "updatedAt": 1797985595101,
   "teacherName": "THẦY/CÔ GIÁO TOÁN TRƯỜNG TRẦN VĂN LẮM",
   "autoShuffleMcq": true,
   "classes": [
@@ -661,141 +661,29 @@
       "code": "472",
       "questions": [
         {
-          "id": "q_mcq_1797762767711_0",
-          "type": "mcq",
-          "part": 1,
-          "text": "Kết quả của phép tính $2^3 \\cdot 2^2$ dưới dạng một lũy thừa là:",
-          "options": [
-            "$2^5$",
-            "$2^6$",
-            "$4^5$",
-            "$4^6$"
-          ],
-          "correct": 0,
-          "explain": ""
-        },
-        {
-          "id": "q_mcq_1797762767712_1",
-          "type": "mcq",
-          "part": 1,
-          "text": "Số nào sau đây là số nguyên tố?",
-          "options": [
-            "$7$",
-            "$39$",
-            "$35$",
-            "$21$"
-          ],
-          "correct": 0,
-          "explain": ""
-        },
-        {
-          "id": "q_mcq_1797762767712_2",
-          "type": "mcq",
-          "part": 1,
-          "text": "Tập hợp các số nguyên được ký hiệu là:",
-          "options": [
-            "$\\mathbb{N}$",
-            "$\\mathbb{N}^*$",
-            "$\\mathbb{Z}$",
-            "$\\mathbb{P}$"
-          ],
-          "correct": 2,
-          "explain": ""
-        },
-        {
-          "id": "q_mcq_1797762767712_3",
-          "type": "mcq",
-          "part": 1,
-          "text": "Số đối của số nguyên $-12$ là:",
-          "options": [
-            "$21$",
-            "$12$",
-            "$-12$",
-            "$-21$"
-          ],
-          "correct": 1,
-          "explain": ""
-        },
-        {
           "id": "q_mcq_1797762767712_4",
           "type": "mcq",
           "part": 1,
           "text": "Sắp xếp các số nguyên $-5; 3; 0; -9; 4$ theo thứ tự giảm dần là:",
           "options": [
-            "$-9; -5; 0; 3; 4$",
-            "$4; 3; 0; -5; -9$",
+            "$0; 3; 4; -5; -9$",
             "$4; 3; 0; -9; -5$",
-            "$0; 3; 4; -5; -9$"
+            "$-9; -5; 0; 3; 4$",
+            "$4; 3; 0; -5; -9$"
           ],
-          "correct": 1,
+          "correct": 3,
           "explain": ""
         },
         {
-          "id": "q_mcq_1797762767712_5",
+          "id": "q_mcq_1797762767711_0",
           "type": "mcq",
           "part": 1,
-          "text": "Kết quả của phép tính $(-4) \\cdot (-15)$ là:",
+          "text": "Kết quả của phép tính $2^3 \\cdot 2^2$ dưới dạng một lũy thừa là:",
           "options": [
-            "$60$",
-            "$-60$",
-            "$-19$",
-            "$19$"
-          ],
-          "correct": 0,
-          "explain": ""
-        },
-        {
-          "id": "q_mcq_1797762767712_6",
-          "type": "mcq",
-          "part": 1,
-          "text": "Trong tập hợp số nguyên $\\mathbb{Z}$, tất cả các ước của $-8$ là:",
-          "options": [
-            "$\\{1; 2; 4; 8\\}$",
-            "$\\{-8; -4; -2; -1\\}$",
-            "$\\{-8; -4; -2; -1; 1; 2; 4; 8\\}$",
-            "$\\{0; \\pm 8; \\pm 16; \\dots\\}$"
-          ],
-          "correct": 2,
-          "explain": ""
-        },
-        {
-          "id": "q_mcq_1797762767712_7",
-          "type": "mcq",
-          "part": 1,
-          "text": "Một hình tam giác đều có:",
-          "options": [
-            "Ba cạnh bằng nhau, ba góc bằng nhau và bằng $60^\\circ$",
-            "Ba cạnh khác nhau và ba góc bằng nhau",
-            "Hai cạnh bằng nhau và một góc vuông",
-            "Ba góc vuông"
-          ],
-          "correct": 0,
-          "explain": ""
-        },
-        {
-          "id": "q_mcq_1797762767712_8",
-          "type": "mcq",
-          "part": 1,
-          "text": "Hình vuông có đặc điểm nào sau đây?",
-          "options": [
-            "Có bốn cạnh bằng nhau và bốn góc vuông",
-            "Có hai cạnh bằng nhau và bốn góc nhọn",
-            "Có bốn cạnh khác nhau và bốn góc vuông",
-            "Có ba cạnh bằng nhau và ba góc bằng nhau"
-          ],
-          "correct": 0,
-          "explain": ""
-        },
-        {
-          "id": "q_mcq_1797762767712_9",
-          "type": "mcq",
-          "part": 1,
-          "text": "Hình chữ nhật có đặc điểm nào sau đây?",
-          "options": [
-            "$4$ cạnh bằng nhau",
-            "$4$ góc vuông và $2$ cặp cạnh đối diện bằng nhau",
-            "$3$ góc vuông",
-            "Các cạnh đối không bằng nhau"
+            "$4^5$",
+            "$2^5$",
+            "$2^6$",
+            "$4^6$"
           ],
           "correct": 1,
           "explain": ""
@@ -806,12 +694,82 @@
           "part": 1,
           "text": "Số trục đối xứng của một tam giác cân (không đều) là:",
           "options": [
-            "$1$",
-            "$2$",
             "$3$",
-            "$4$"
+            "$4$",
+            "$2$",
+            "$1$"
+          ],
+          "correct": 3,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762767712_1",
+          "type": "mcq",
+          "part": 1,
+          "text": "Số nào sau đây là số nguyên tố?",
+          "options": [
+            "$35$",
+            "$39$",
+            "$7$",
+            "$21$"
+          ],
+          "correct": 2,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762767712_3",
+          "type": "mcq",
+          "part": 1,
+          "text": "Số đối của số nguyên $-12$ là:",
+          "options": [
+            "$12$",
+            "$-21$",
+            "$21$",
+            "$-12$"
           ],
           "correct": 0,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762767712_8",
+          "type": "mcq",
+          "part": 1,
+          "text": "Hình vuông có đặc điểm nào sau đây?",
+          "options": [
+            "Có ba cạnh bằng nhau và ba góc bằng nhau",
+            "Có hai cạnh bằng nhau và bốn góc nhọn",
+            "Có bốn cạnh bằng nhau và bốn góc vuông",
+            "Có bốn cạnh khác nhau và bốn góc vuông"
+          ],
+          "correct": 2,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762767712_6",
+          "type": "mcq",
+          "part": 1,
+          "text": "Trong tập hợp số nguyên $\\mathbb{Z}$, tất cả các ước của $-8$ là:",
+          "options": [
+            "$\\{0; \\pm 8; \\pm 16; \\dots\\}$",
+            "$\\{1; 2; 4; 8\\}$",
+            "$\\{-8; -4; -2; -1; 1; 2; 4; 8\\}$",
+            "$\\{-8; -4; -2; -1\\}$"
+          ],
+          "correct": 2,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762767712_7",
+          "type": "mcq",
+          "part": 1,
+          "text": "Một hình tam giác đều có:",
+          "options": [
+            "Hai cạnh bằng nhau và một góc vuông",
+            "Ba cạnh khác nhau và ba góc bằng nhau",
+            "Ba góc vuông",
+            "Ba cạnh bằng nhau, ba góc bằng nhau và bằng $60^\\circ$"
+          ],
+          "correct": 3,
           "explain": ""
         },
         {
@@ -821,11 +779,53 @@
           "text": "Trong các hình sau đây, hình nào KHÔNG có tâm đối xứng?",
           "options": [
             "Hình vuông",
-            "Hình chữ nhật",
+            "Hình tam giác đều\n\nPHẦN II. Đúng sai",
             "Hình bình hành",
-            "Hình tam giác đều\n\nPHẦN II. Đúng sai"
+            "Hình chữ nhật"
+          ],
+          "correct": 1,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762767712_2",
+          "type": "mcq",
+          "part": 1,
+          "text": "Tập hợp các số nguyên được ký hiệu là:",
+          "options": [
+            "$\\mathbb{N}^*$",
+            "$\\mathbb{P}$",
+            "$\\mathbb{N}$",
+            "$\\mathbb{Z}$"
           ],
           "correct": 3,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762767712_9",
+          "type": "mcq",
+          "part": 1,
+          "text": "Hình chữ nhật có đặc điểm nào sau đây?",
+          "options": [
+            "$4$ góc vuông và $2$ cặp cạnh đối diện bằng nhau",
+            "$4$ cạnh bằng nhau",
+            "$3$ góc vuông",
+            "Các cạnh đối không bằng nhau"
+          ],
+          "correct": 0,
+          "explain": ""
+        },
+        {
+          "id": "q_mcq_1797762767712_5",
+          "type": "mcq",
+          "part": 1,
+          "text": "Kết quả của phép tính $(-4) \\cdot (-15)$ là:",
+          "options": [
+            "$19$",
+            "$60$",
+            "$-19$",
+            "$-60$"
+          ],
+          "correct": 1,
           "explain": ""
         },
         {
