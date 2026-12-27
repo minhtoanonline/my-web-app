@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798354002230,
+  "updatedAt": 1798354070686,
   "teacherName": "THẦY/CÔ GIÁO TOÁN TRƯỜNG TRẦN VĂN LẮM",
   "autoShuffleMcq": true,
   "classes": [
@@ -537,7 +537,7 @@
             "$6$.",
             "$9$.",
             "$8$.",
-            "$7$.\n\nII. PHẦN TRẢ LỜI ĐÚNG – SAI"
+            "$7$."
           ],
           "correct": 2,
           "explain": ""
