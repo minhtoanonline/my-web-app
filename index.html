@@ -551,6 +551,21 @@
       .hide-mobile { display: none; }
       .ppt-slide-card { padding: 20px; min-height: 320px; }
     }
+  
+    /* ROLE-BASED PERMISSIONS */
+    .role-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .role-chip.owner { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+    .role-chip.teacher { background: #dbeafe; color: #1e40af; border-color: #3b82f6; }
+    .role-chip.student { background: #d1fae5; color: #065f46; border-color: #10b981; }
+
+    body.role-teacher .owner-only { display: none !important; }
+    body.role-student .owner-only,
+    body.role-student .teacher-allowed { display: none !important; }
+
   </style>
 </head>
 <body>
@@ -572,37 +587,35 @@
 
     <nav class="sidebar-nav">
       <div class="nav-section-title">Giảng dạy &amp; Kiểm tra</div>
-      <button class="nav-item active" data-target="dashboard">
+      <button class="nav-item active owner-only" data-target="dashboard">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span class="sidebar-text">Trang chủ</span>
       </button>
-      <button class="nav-item" data-target="classes">
+      <button class="nav-item owner-only" data-target="classes">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         <span class="sidebar-text">Lớp học &amp; QR Lớp</span>
       </button>
-      <button class="nav-item" data-target="exams">
+      <button class="nav-item teacher-allowed" data-target="exams">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        <span class="sidebar-text">Đề thi &amp; Trình chiếu</span>
-</button>
-<button class="nav-item" data-target="exammanage">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-    <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
-  </svg>
-  <span class="sidebar-text">Quản lý thi</span>
+        <span class="sidebar-text">Đăng bài &amp; Trình chiếu</span>
       </button>
-      <button class="nav-item" data-target="qrtools">
+      <button class="nav-item owner-only" data-target="exammanage">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span class="sidebar-text">Quản lý thi</span>
+      </button>
+      <button class="nav-item owner-only" data-target="qrtools">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
         <span class="sidebar-text">Link &amp; Mã QR Chia sẻ</span>
       </button>
-      <button class="nav-item" data-target="practice">
+      <button class="nav-item student-allowed" data-target="practice">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
         <span class="sidebar-text">Làm bài / Thi thử</span>
       </button>
-      <button class="nav-item" data-target="scores">
+      <button class="nav-item owner-only" data-target="scores">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
         <span class="sidebar-text">Kết quả &amp; Tuyên dương</span>
       </button>
-      <button class="nav-item" data-target="utilities">
+      <button class="nav-item owner-only" data-target="utilities">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         <span class="sidebar-text">3 Trò chơi &amp; Tiện ích</span>
       </button>
@@ -628,14 +641,23 @@
         <span id="networkStatus" class="status-badge status-online">● Đang kết nối</span>
       </div>
       <div class="header-right">
-        <button class="btn btn-white btn-sm" onclick="editTeacherName()" title="Đổi tên giáo viên">
+        <span id="roleBadgeChip" class="role-chip owner">👑 Chủ sở hữu</span>
+        <button class="btn btn-primary btn-sm" id="btnOpenTeacherLogin" onclick="openTeacherGmailModal()">
+          📧 GV đăng nhập Gmail
+        </button>
+        <button class="btn btn-amber btn-sm" id="btnOpenOwnerLogin" onclick="openOwnerLoginModal()">
+          🔑 Chủ sở hữu
+        </button>
+        <button class="btn btn-danger btn-sm" id="btnLogoutRole" style="display:none" onclick="logoutCurrentRole()">
+          🚪 Đăng xuất
+        </button>
+        <button class="btn btn-white btn-sm owner-only" onclick="editTeacherName()" title="Đổi tên giáo viên">
           ✏️ <span class="hide-mobile">Đổi tên GV</span>
         </button>
         <div class="teacher-profile">
           <div class="avatar" id="teacherAvatar">GV</div>
           <div class="teacher-info">
             <p id="teacherNameDisplay">THẦY/CÔ GIÁO TOÁN</p>
-            <span class="badge-free">Miễn phí 100% (FREE) • GitHub Edition</span>
           </div>
         </div>
       </div>
@@ -1688,6 +1710,50 @@
     <div id="studentDetailModalContent" style="max-height:70vh;overflow-y:auto;padding-right:6px"></div>
   </div>
 </div>
+<!-- MODAL ĐĂNG NHẬP GMAIL CHO GIÁO VIÊN -->
+<div class="modal-backdrop" id="teacherGmailModal">
+  <div class="modal-box" style="max-width:440px">
+    <h3 style="font-size:18px;font-weight:800;color:var(--navy-primary);margin-bottom:6px">
+      📧 Giáo viên đăng nhập Gmail
+    </h3>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px">
+      Giáo viên cần đăng nhập bằng Gmail để <strong>tải mẫu</strong>, <strong>đăng bài dạy</strong> và <strong>trình chiếu PowerPoint</strong>.
+    </p>
+    <div class="form-group">
+      <label class="form-label">Họ tên Giáo viên</label>
+      <input type="text" id="loginTeacherNameInput" class="form-control" placeholder="VD: Thầy Nguyễn Văn Minh">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Địa chỉ Gmail (@gmail.com)</label>
+      <input type="email" id="loginTeacherGmailInput" class="form-control" placeholder="vd: giaovientoan@gmail.com">
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">
+      <button class="btn btn-white" onclick="document.getElementById('teacherGmailModal').classList.remove('open')">Hủy</button>
+      <button class="btn btn-primary" onclick="submitTeacherGmailLogin()">✅ Đăng nhập &amp; Vào đăng bài</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ĐĂNG NHẬP CHỦ SỞ HỮU -->
+<div class="modal-backdrop" id="ownerLoginModal">
+  <div class="modal-box" style="max-width:420px">
+    <h3 style="font-size:18px;font-weight:800;color:#92400e;margin-bottom:6px">
+      🔑 Đăng nhập Chủ sở hữu
+    </h3>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px">
+      Mật khẩu mặc định là <strong>admin2026</strong> (có thể đổi trong code tại biến <code>OWNER_PIN</code>).
+    </p>
+    <div class="form-group">
+      <label class="form-label">Mã PIN Chủ sở hữu</label>
+      <input type="password" id="ownerPinInput" class="form-control" placeholder="Nhập mã PIN...">
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">
+      <button class="btn btn-white" onclick="document.getElementById('ownerLoginModal').classList.remove('open')">Hủy</button>
+      <button class="btn btn-amber" onclick="submitOwnerLogin()">🔓 Mở toàn quyền quản lý</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toastBox"></div>
 
 <script>
@@ -4036,6 +4102,127 @@
     _origSwitchViewShared(viewName);
     if (viewName === "practice") filterPracticeDropdownToSharedExams();
   };
+  /* ===== HỆ THỐNG PHÂN QUYỀN: CHỦ SỞ HỮU / GIÁO VIÊN (GMAIL) / THÍ SINH ===== */
+  const OWNER_PIN = "admin2026"; // Đổi mật khẩu chủ sở hữu tại đây
+
+  function getCurrentRole() {
+    const params = new URLSearchParams(window.location.search);
+    // Thí sinh nhận link chia sẻ -> vào thẳng chế độ làm bài trực tiếp
+    if (params.get("mode") === "student" || params.get("mode") === "free" || params.get("exam")) {
+      return "student";
+    }
+    return localStorage.getItem("azthi_role") || "owner"; // owner | teacher | student
+  }
+
+  function applyRolePermissions() {
+    const role = getCurrentRole();
+    document.body.classList.remove("role-owner", "role-teacher", "role-student");
+    document.body.classList.add("role-" + role);
+
+    const chip = document.getElementById("roleBadgeChip");
+    const btnGV = document.getElementById("btnOpenTeacherLogin");
+    const btnOwner = document.getElementById("btnOpenOwnerLogin");
+    const btnLogout = document.getElementById("btnLogoutRole");
+
+    if (role === "owner") {
+      if (chip) { chip.className = "role-chip owner"; chip.textContent = "👑 Chủ sở hữu"; }
+      if (btnGV) btnGV.style.display = "inline-flex";
+      if (btnOwner) btnOwner.style.display = "none";
+      if (btnLogout) btnLogout.style.display = "none";
+    } else if (role === "teacher") {
+      const gmail = localStorage.getItem("azthi_teacher_gmail") || "";
+      if (chip) { chip.className = "role-chip teacher"; chip.textContent = `📧 GV: ${gmail}`; }
+      if (btnGV) btnGV.style.display = "none";
+      if (btnOwner) btnOwner.style.display = "inline-flex";
+      if (btnLogout) btnLogout.style.display = "inline-flex";
+      // Giáo viên chỉ vào mục Đăng bài & Trình chiếu
+      const active = document.querySelector(".view-section.active")?.id;
+      if (active !== "view-exams" && active !== "view-practice") {
+        switchView("exams");
+      }
+    } else {
+      if (chip) { chip.className = "role-chip student"; chip.textContent = "🎓 Thí sinh làm bài"; }
+      if (btnGV) btnGV.style.display = "inline-flex";
+      if (btnOwner) btnOwner.style.display = "inline-flex";
+      if (btnLogout) btnLogout.style.display = "none";
+      switchView("practice");
+    }
+  }
+
+  function openTeacherGmailModal() {
+    document.getElementById("teacherGmailModal").classList.add("open");
+  }
+
+  function submitTeacherGmailLogin() {
+    const name = document.getElementById("loginTeacherNameInput").value.trim();
+    const gmail = document.getElementById("loginTeacherGmailInput").value.trim().toLowerCase();
+    if (!gmail || !/^[^\s@]+@gmail\.com$/.test(gmail)) {
+      showToast("⚠️ Vui lòng nhập đúng địa chỉ Gmail (@gmail.com)!");
+      return;
+    }
+    localStorage.setItem("azthi_role", "teacher");
+    localStorage.setItem("azthi_teacher_gmail", gmail);
+    if (name) {
+      appData.teacherName = name;
+      updateTeacherUI();
+    }
+    document.getElementById("teacherGmailModal").classList.remove("open");
+    // Xóa ?mode=student nếu có để GV vào được tab exams
+    if (window.location.search) {
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+    applyRolePermissions();
+    switchView("exams");
+    showToast(`✅ Đã đăng nhập Gmail: ${gmail}! Bạn có thể tải mẫu, đăng bài & trình chiếu.`);
+  }
+
+  function openOwnerLoginModal() {
+    document.getElementById("ownerLoginModal").classList.add("open");
+  }
+
+  function submitOwnerLogin() {
+    const pin = document.getElementById("ownerPinInput").value.trim();
+    if (pin !== OWNER_PIN) {
+      showToast("❌ Mã PIN Chủ sở hữu không đúng!");
+      return;
+    }
+    localStorage.setItem("azthi_role", "owner");
+    document.getElementById("ownerLoginModal").classList.remove("open");
+    document.getElementById("ownerPinInput").value = "";
+    if (window.location.search) {
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+    applyRolePermissions();
+    switchView("dashboard");
+    showToast("👑 Đã mở toàn quyền Chủ sở hữu!");
+  }
+
+  function logoutCurrentRole() {
+    localStorage.removeItem("azthi_teacher_gmail");
+    localStorage.setItem("azthi_role", "student");
+    applyRolePermissions();
+    showToast("🚪 Đã đăng xuất.");
+  }
+
+  // Ghi đè switchView để chặn chặt quyền truy cập từng tab
+  const _roleSwitchViewOrig = switchView;
+  switchView = function(viewName) {
+    const role = getCurrentRole();
+    const ownerOnlyViews = ["dashboard", "classes", "exammanage", "qrtools", "scores", "utilities"];
+    if (role === "teacher" && ownerOnlyViews.includes(viewName)) {
+      showToast("🔒 Mục này chỉ dành cho Chủ sở hữu quản lý!");
+      return;
+    }
+    if (role === "student" && viewName !== "practice") {
+      showToast("🔒 Thí sinh nhận link chia sẻ chỉ được vào làm bài trực tiếp!");
+      return;
+    }
+    _roleSwitchViewOrig(viewName);
+  };
+
+  window.addEventListener("load", () => {
+    setTimeout(applyRolePermissions, 150);
+  });
   window.addEventListener("load", initApp);
 </script>
 </body>
