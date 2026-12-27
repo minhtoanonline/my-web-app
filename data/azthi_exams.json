@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798354109413,
+  "updatedAt": 1798354186799,
   "teacherName": "THẦY/CÔ GIÁO TOÁN TRƯỜNG TRẦN VĂN LẮM",
   "autoShuffleMcq": true,
   "classes": [
@@ -718,7 +718,7 @@
           "id": "q_sh_1798353999856_35",
           "type": "short",
           "part": 3,
-          "text": "Bạn Lan mang $150\\,000$ đồng đi nhà sách để mua một số quyển tập và bút. Biết rằng giá một quyển tập là $8\\,000$ đồng và giá của một cây bút là $6\\,000$ đồng. Bạn Lan có thể mua được tối đa bao nhiêu quyển tập nếu bạn đã mua $10$ cây bút?\n\nIV. PHẦN TỰ LUẬN (KÈM LỜI GIẢI CHI TIẾT)",
+          "text": "Bạn Lan mang $150\\,000$ đồng đi nhà sách để mua một số quyển tập và bút. Biết rằng giá một quyển tập là $8\\,000$ đồng và giá của một cây bút là $6\\,000$ đồng. Bạn Lan có thể mua được tối đa bao nhiêu quyển tập nếu bạn đã mua $10$ cây bút?",
           "shortAnswer": "11",
           "explain": ""
         },
