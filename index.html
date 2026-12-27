@@ -566,6 +566,30 @@
     body.role-student .owner-only,
     body.role-student .teacher-allowed { display: none !important; }
 
+  
+    /* ===== BỔ SUNG QUẢN LÝ THI THEO KHỐI LỚP & PHÂN QUYỀN GV ===== */
+.grade-tabs {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px;
+  padding: 6px; background: #f1f5f9; border-radius: 12px; border: 1px solid var(--border-color);
+}
+.grade-tab-btn {
+  padding: 7px 14px; border: none; border-radius: 8px; background: transparent;
+  font-size: 13px; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: all 0.15s;
+}
+.grade-tab-btn.active {
+  background: var(--navy-primary); color: #fff; box-shadow: var(--shadow-sm);
+}
+.status-pill-joined { background: #dbeafe; color: #1e40af; padding: 3px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+.status-pill-missing { background: #fee2e2; color: #991b1b; padding: 3px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+.status-pill-done { background: #d1fae5; color: #065f46; padding: 3px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+
+/* Ẩn tuyệt đối 2 mục nhạy cảm với Giáo viên khác */
+body.role-teacher #githubAutoSyncCard,
+body.role-teacher #backupRestoreCard {
+  display: none !important;
+}
+/* Giáo viên khác được mở các mục giao diện bình thường (trừ 2 mục trên) */
+body.role-teacher .nav-item { display: flex !important; }
   </style>
 </head>
 <body>
@@ -879,6 +903,29 @@
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
       <div>
         <h2 style="font-size:18px;font-weight:800;color:var(--navy-primary)">🗂️ Quản lý thi &amp; Giám sát phòng thi</h2>
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0">
+  <div class="grade-tabs" id="emGradeTabs">
+    <button class="grade-tab-btn active" onclick="setExamManageGradeFilter('all', this)">Tất cả khối/lớp</button>
+    <button class="grade-tab-btn" onclick="setExamManageGradeFilter('6', this)">Khối 6</button>
+    <button class="grade-tab-btn" onclick="setExamManageGradeFilter('7', this)">Khối 7</button>
+    <button class="grade-tab-btn" onclick="setExamManageGradeFilter('8', this)">Khối 8</button>
+    <button class="grade-tab-btn" onclick="setExamManageGradeFilter('9', this)">Khối 9</button>
+    <button class="grade-tab-btn" onclick="setExamManageGradeFilter('10', this)">Khối 10</button>
+    <button class="grade-tab-btn" onclick="setExamManageGradeFilter('11', this)">Khối 11</button>
+    <button class="grade-tab-btn" onclick="setExamManageGradeFilter('12', this)">Khối 12</button>
+    <select id="emClassFilterSelect" class="form-control" style="width:auto;padding:4px 10px;font-size:12.5px" onchange="refreshExamManageView()">
+      <option value="all">-- Tất cả lớp --</option>
+    </select>
+  </div>
+
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <button class="btn btn-amber btn-sm" id="emToggleShowAnsBtn" onclick="toggleShowAnswerAfterSubmit()">
+      👁️ Đang MỞ xem đáp án sau nộp
+    </button>
+    <button class="btn btn-primary btn-sm" onclick="copyManagedExamShareLink()">🔗 Chia sẻ Link</button>
+    <button class="btn btn-purple btn-sm" onclick="openManagedExamQR()">📲 Chia sẻ QR</button>
+  </div>
+</div>
         <p style="font-size:13px;color:var(--text-muted)">Đóng/mở đề, hẹn giờ bắt đầu – kết thúc, xem đề gốc, xử lý sự cố và xem chi tiết đúng/sai của học sinh.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -963,6 +1010,27 @@
       </table>
     </div>
   </div>
+
+  <div class="card" style="margin-bottom:20px">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+    <h3 style="font-size:16px;font-weight:800">📋 Danh sách Học sinh: Đã tham gia / Chưa tham gia / Đã nộp bài</h3>
+    <div id="emParticipationStats" style="font-size:12.5px;font-weight:700;color:var(--navy-primary)"></div>
+  </div>
+  <div class="table-responsive" style="max-height:300px;overflow-y:auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Học sinh</th>
+          <th>Lớp</th>
+          <th>Trạng thái</th>
+          <th>Điểm</th>
+          <th>Chi tiết đúng/sai</th>
+        </tr>
+      </thead>
+      <tbody id="emParticipationBody"></tbody>
+    </table>
+  </div>
+</div>
 
   <!-- 4. BẢNG ĐIỂM & XEM KẾT QUẢ CÂU ĐÚNG / SAI CỦA HỌC SINH -->
   <div class="card">
@@ -1281,7 +1349,7 @@
               </div>
             </div>
 
-            <div style="padding:14px;border:1px solid #cbd5e1;border-radius:14px;background:#f1f5f9">
+            <div id="githubAutoSyncCard" style="padding:14px;border:1px solid #cbd5e1;border-radius:14px;background:#f1f5f9">
               <div style="font-weight:800;color:#0f172a;font-size:14px">🐙 4. Tự động cập nhật GitHub khi đăng đề lên</div>
               <div style="font-size:12px;color:var(--text-muted);margin-top:2px">Mỗi khi đăng/sửa đề, web tự đẩy lên GitHub để học sinh quét QR là có ngay</div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">
@@ -1569,7 +1637,7 @@
             <div id="groupsResultContainer" style="font-size:13px"></div>
           </div>
 
-          <div class="card">
+          <div class="card" id="backupRestoreCard">
             <h2 style="font-size:17px;font-weight:800;margin-bottom:6px">💾 Sao lưu &amp; Chuyển dữ liệu giữa các máy</h2>
             <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px">
               Tải toàn bộ dữ liệu (Lớp học, Đề Toán, Bảng điểm) về máy để dự phòng hoặc chuyển sang thiết bị khác.
@@ -1740,9 +1808,7 @@
     <h3 style="font-size:18px;font-weight:800;color:#92400e;margin-bottom:6px">
       🔑 Đăng nhập Chủ sở hữu
     </h3>
-    <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px">
-	<p>Nhập mã quản trị để mở khóa thao tác.</p>
-    </p>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px">Nhập mã quản trị để mở khóa thao tác.</p>
     <div class="form-group">
       <label class="form-label">Mã PIN Chủ sở hữu</label>
       <input type="password" id="ownerPinInput" class="form-control" placeholder="Nhập mã PIN...">
@@ -2624,10 +2690,25 @@
     const exam = appData.exams.find(e => e.id === currentExamId);
     if (!exam) return;
     const slides = buildPowerPointSlidesFromExam(exam), letters = ["A", "B", "C", "D"];
-    const deckHtml = `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>${exam.title}</title><style>body{font-family:system-ui,sans-serif;background:#0f2352;margin:0;padding:24px;color:#0f172a}.slide{background:#fff;max-width:920px;margin:20px auto;padding:28px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,0.3)}.opt{display:block;width:100%;text-align:left;padding:12px 16px;margin:8px 0;border:2px solid #cbd5e1;border-radius:12px;background:#f8fafc;font-size:16px;cursor:pointer;font-weight:600}.opt.ok{background:#d1fae5;border-color:#10b981;color:#065f46}.opt.no{background:#fee2e2;border-color:#ef4444;color:#991b1b}.ans{background:#ecfdf5;border-left:4px solid #10b981;padding:12px;margin-top:14px;border-radius:8px;color:#065f46;display:none}img{max-width:100%;max-height:260px}</style></head><body><script>let actx=null;function gCtx(){if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx;}function clap(){const c=gCtx(),n=c.currentTime;for(let i=0;i<14;i++){const d=i*0.07,b=c.createBuffer(1,c.sampleRate*0.09,c.sampleRate),dt=b.getChannelData(0);for(let j=0;j<dt.length;j++)dt[j]=(Math.random()*2-1)*Math.pow(1-j/dt.length,2);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=1100;g.gain.setValueAtTime(0.3,n+d);g.gain.exponentialRampToValueAtTime(0.001,n+d+0.09);s.connect(f);f.connect(g);g.connect(c.destination);s.start(n+d);}}function buzz(){const c=gCtx(),n=c.currentTime;[0,0.22].forEach(o=>{const s=c.createOscillator(),g=c.createGain();s.type='sawtooth';s.frequency.setValueAtTime(110,n+o);s.frequency.linearRampToValueAtTime(80,n+o+0.2);g.gain.setValueAtTime(0.25,n+o);g.gain.exponentialRampToValueAtTime(0.001,n+o+0.2);s.connect(g);g.connect(c.destination);s.start(n+o);s.stop(n+o+0.21);});}function pick(btn,ok,ansId){if(ok){btn.classList.add('ok');clap();document.getElementById(ansId).style.display='block';}else{btn.classList.add('no');buzz();}}<\/script>${slides.map((s, i) => s.kind === "title" ? `<div class="slide" style="text-align:center"><h1>${s.title}</h1><p>${s.subtitle}</p><p><b>Nhấp chọn đáp án: Đúng vỗ tay 👏 • Sai xẹc xẹc ❌</b></p></div>` : `<div class="slide"><h3>Câu ${s.questionNumber}</h3><div>${s.question.text}</div>${Array.isArray(s.question.options) ? s.question.options.map((o, oi) => `<button class="opt" onclick="pick(this, ${oi === s.question.correct}, 'ans_${i}')"><b>${letters[oi]}.</b> ${o}</button>`).join("") : ""}<div class="ans" id="ans_${i}" style="${Array.isArray(s.question.options) ? "" : "display:block"}"><strong>Lời giải / Đáp án:</strong> ${s.question.explain || s.question.shortAnswer || ""}</div></div>`).join("")}</body></html>`;
+    const slidesHtml = slides.map((s, i) => {
+      if (s.kind === "title") {
+        return `<div class="slide" style="text-align:center"><h1>${s.title}</h1><p>${s.subtitle}</p><p><b>Nhấp chọn đáp án: Đúng vỗ tay 👏 • Sai xẹc xẹc ❌</b></p></div>`;
+      }
+      const optsHtml = Array.isArray(s.question.options)
+        ? s.question.options.map((o, oi) => `<button class="opt" onclick="pick(this, ${oi === s.question.correct}, 'ans_${i}')"><b>${letters[oi]}.</b> ${o}</button>`).join("")
+        : "";
+      const ansDisplay = Array.isArray(s.question.options) ? "" : "display:block";
+      return `<div class="slide"><h3>Câu ${s.questionNumber}</h3><div>${s.question.text}</div>${optsHtml}<div class="ans" id="ans_${i}" style="${ansDisplay}"><strong>Lời giải / Đáp án:</strong> ${s.question.explain || s.question.shortAnswer || ""}</div></div>`;
+    }).join("");
+
+    const deckHtml = `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>${exam.title}</title><style>body{font-family:system-ui,sans-serif;background:#0f2352;margin:0;padding:24px;color:#0f172a}.slide{background:#fff;max-width:920px;margin:20px auto;padding:28px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,0.3)}.opt{display:block;width:100%;text-align:left;padding:12px 16px;margin:8px 0;border:2px solid #cbd5e1;border-radius:12px;background:#f8fafc;font-size:16px;cursor:pointer;font-weight:600}.opt.ok{background:#d1fae5;border-color:#10b981;color:#065f46}.opt.no{background:#fee2e2;border-color:#ef4444;color:#991b1b}.ans{background:#ecfdf5;border-left:4px solid #10b981;padding:12px;margin-top:14px;border-radius:8px;color:#065f46;display:none}img{max-width:100%;max-height:260px}</style></head><body>${slidesHtml}<script>let actx=null;function gCtx(){if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx;}function clap(){const c=gCtx(),n=c.currentTime;for(let i=0;i<14;i++){const d=i*0.07,b=c.createBuffer(1,c.sampleRate*0.09,c.sampleRate),dt=b.getChannelData(0);for(let j=0;j<dt.length;j++)dt[j]=(Math.random()*2-1)*Math.pow(1-j/dt.length,2);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=1100;g.gain.setValueAtTime(0.3,n+d);g.gain.exponentialRampToValueAtTime(0.001,n+d+0.09);s.connect(f);f.connect(g);g.connect(c.destination);s.start(n+d);}}function buzz(){const c=gCtx(),n=c.currentTime;[0,0.22].forEach(o=>{const s=c.createOscillator(),g=c.createGain();s.type='sawtooth';s.frequency.setValueAtTime(110,n+o);s.frequency.linearRampToValueAtTime(80,n+o+0.2);g.gain.setValueAtTime(0.25,n+o);g.gain.exponentialRampToValueAtTime(0.001,n+o+0.2);s.connect(g);g.connect(c.destination);s.start(n+o);s.stop(n+o+0.21);});}function pick(btn,ok,ansId){if(ok){btn.classList.add('ok');clap();document.getElementById(ansId).style.display='block';}else{btn.classList.add('no');buzz();}}<\/script></body></html>`;
     const blob = new Blob([deckHtml], { type: "text/html;charset=utf-8" });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement("a"); a.href = url; a.download = `${exam.title.replace(/[^a-zA-Z0-9À-ỹ\s_-]/g, "")}_Trinh_Chieu.html`; a.click(); URL.revokeObjectURL(url);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${exam.title.replace(/[^a-zA-Z0-9À-ỹ\s_-]/g, "")}_Trinh_Chieu.html`;
+    a.click();
+    URL.revokeObjectURL(url);
     showToast("📥 Đã tải bài trình chiếu tương tác!");
   }
 
@@ -2662,7 +2743,9 @@
 
   function exportAnswerMatrixWord() {
     const letters = ["A", "B", "C", "D"];
-    let html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset="utf-8"><style>body{font-family:"Times New Roman",serif;font-size:12pt;}table{border-collapse:collapse;width:100%;}td,th{border:1pt solid #000;padding:4pt;text-align:center;}</style></head><body><h2>BẢNG ĐÁP ÁN CÁC MÃ ĐỀ</h2>`;
+    let html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset="utf-8"><style>body{font-family:"Times New Roman",serif;font-size:12pt;}table{border-collapse:collapse;width:100%;}td,th{border:1pt solid #000;padding:4pt;text-align:center;}
+
+  </style></head><body><h2>BẢNG ĐÁP ÁN CÁC MÃ ĐỀ</h2>`;
     appData.exams.forEach(ex => {
       html += `<h3>${ex.title} — Mã ${ex.code}</h3><table><tr><th>Câu</th><th>Đáp án</th></tr>`;
       ex.questions.forEach((q, idx) => {
@@ -4220,10 +4303,242 @@
     _roleSwitchViewOrig(viewName);
   };
 
-  window.addEventListener("load", () => {
-    setTimeout(applyRolePermissions, 150);
+
+/* ===== BẢN NÂNG CẤP: KHỐI/LỚP, CHIA SẺ KHÓA ĐỀ, XEM ĐÁP ÁN, VINH DANH REALTIME & QUYỀN GV ===== */
+let emSelectedGrade = "all";
+
+function setExamManageGradeFilter(grade, btnEl) {
+  emSelectedGrade = grade;
+  document.querySelectorAll("#emGradeTabs .grade-tab-btn").forEach(b => b.classList.remove("active"));
+  if (btnEl) btnEl.classList.add("active");
+  populateEmClassFilter();
+  refreshExamManageView();
+}
+
+function populateEmClassFilter() {
+  const sel = document.getElementById("emClassFilterSelect");
+  if (!sel) return;
+  const cur = sel.value || "all";
+  sel.innerHTML = `<option value="all">-- Tất cả lớp --</option>`;
+  appData.classes.forEach(c => {
+    const matchGrade = emSelectedGrade === "all" || String(c.name).startsWith(emSelectedGrade) || String(c.note || "").includes(emSelectedGrade);
+    if (matchGrade) sel.add(new Option(`Lớp ${c.name}`, c.name));
   });
-  window.addEventListener("load", initApp);
+  if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+}
+
+// 1. Nút MỞ / ĐÓNG xem đáp án & kết quả ngay sau khi nộp bài
+function toggleShowAnswerAfterSubmit() {
+  if (!currentExamId) return;
+  const meta = ensureExamConfig(currentExamId);
+  meta.showAnswerAfterSubmit = meta.showAnswerAfterSubmit === false ? true : false;
+  saveData(true);
+  syncShowAnswerAfterSubmitBtn();
+  showToast(meta.showAnswerAfterSubmit ? "👁️ Đã MỞ cho học sinh xem đáp án sau khi nộp!" : "🙈 Đã ĐÓNG xem đáp án sau khi nộp!");
+}
+
+function syncShowAnswerAfterSubmitBtn() {
+  const btn = document.getElementById("emToggleShowAnsBtn");
+  if (!btn || !currentExamId) return;
+  const meta = ensureExamConfig(currentExamId);
+  const isShow = meta.showAnswerAfterSubmit !== false;
+  btn.textContent = isShow ? "👁️ Đang MỞ xem đáp án sau nộp" : "🙈 Đang ĐÓNG xem đáp án sau nộp";
+  btn.className = isShow ? "btn btn-emerald btn-sm" : "btn btn-danger btn-sm";
+}
+
+// 2. Bảng theo dõi từng học sinh đã tham gia / chưa tham gia / đã nộp bài & điểm
+function renderParticipationTable() {
+  const tbody = document.getElementById("emParticipationBody");
+  const statsEl = document.getElementById("emParticipationStats");
+  if (!tbody || !currentExamId) return;
+
+  const exam = appData.exams.find(e => e.id === currentExamId);
+  const clsFilter = document.getElementById("emClassFilterSelect")?.value || "all";
+
+  let targetStudents = [];
+  appData.classes.forEach(c => {
+    const matchGrade = emSelectedGrade === "all" || String(c.name).startsWith(emSelectedGrade) || String(c.note || "").includes(emSelectedGrade);
+    const matchClass = clsFilter === "all" || c.name === clsFilter;
+    if (matchGrade && matchClass) {
+      c.students.forEach(st => targetStudents.push({ name: st, className: c.name }));
+    }
+  });
+
+  let joined = 0, submitted = 0, missing = 0;
+  tbody.innerHTML = targetStudents.map(st => {
+    const scoreIdx = appData.scores.findIndex(sc =>
+      sc.student.trim().toLowerCase() === st.name.trim().toLowerCase() &&
+      sc.className === st.className &&
+      (!exam || sc.examId === exam.id || sc.examTitle === exam.title)
+    );
+    const inLive = (appData.liveSessions || []).some(s =>
+      s.student.trim().toLowerCase() === st.name.trim().toLowerCase() &&
+      s.className === st.className &&
+      (!exam || s.examId === exam.id)
+    );
+
+    let badge = `<span class="status-pill-missing">Chưa tham gia</span>`;
+    let scoreText = "-";
+    let actionHtml = "-";
+
+    if (scoreIdx !== -1) {
+      submitted++;
+      const row = appData.scores[scoreIdx];
+      badge = `<span class="status-pill-done">Đã nộp bài</span>`;
+      scoreText = `<strong style="color:var(--blue-accent)">${row.score}</strong>`;
+      actionHtml = `<button class="btn btn-primary btn-sm" onclick="openStudentDetailModal(${scoreIdx})">🔍 Đúng/Sai</button>`;
+    } else if (inLive) {
+      joined++;
+      badge = `<span class="status-pill-joined">Đang làm bài</span>`;
+    } else {
+      missing++;
+    }
+
+    return `<tr>
+      <td><strong>${st.name}</strong></td>
+      <td>${st.className}</td>
+      <td>${badge}</td>
+      <td>${scoreText}</td>
+      <td>${actionHtml}</td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:16px">Không có học sinh nào trong khối/lớp đã chọn.</td></tr>`;
+
+  if (statsEl) {
+    statsEl.textContent = `Tổng: ${targetStudents.length} HS • Đã nộp: ${submitted} • Đang làm: ${joined} • Chưa tham gia: ${missing}`;
+  }
+}
+
+// 3. Khóa cứng đề thi khi thí sinh vào bằng Link/QR chia sẻ
+function enforceStrictSharedExamForStudent() {
+  const params = new URLSearchParams(window.location.search);
+  const sharedExamId = params.get("exam");
+  if (!sharedExamId) return;
+
+  const sel = document.getElementById("practiceExamSelect");
+  if (!sel) return;
+  const target = appData.exams.find(e => e.id === sharedExamId || e.code === sharedExamId);
+  if (!target) return;
+
+  const status = isExamCurrentlyOpen(target.id);
+  sel.innerHTML = "";
+  if (!status.open) {
+    sel.disabled = true;
+    const alertBox = document.getElementById("practiceNoSharedAlert");
+    if (alertBox) {
+      alertBox.style.display = "block";
+      alertBox.textContent = `🔒 ${status.reason}`;
+    }
+    return;
+  }
+  sel.disabled = false;
+  sel.add(new Option(`${target.title} (Mã ${target.code})`, target.id));
+  sel.value = target.id;
+  // Khóa không cho đổi đề khác
+  sel.style.pointerEvents = "none";
+  sel.style.background = "#f1f5f9";
+}
+
+// 4. Tự động cập nhật chi tiết đúng/sai, ẩn/hiện đáp án sau nộp & vinh danh thời gian thực
+const _origSubmitPracticeRealtime = submitPracticeSession;
+submitPracticeSession = function() {
+  const exam = activePractice.exam;
+  const meta = exam ? ensureExamConfig(exam.id) : { showAnswerAfterSubmit: true };
+  const allowShowAns = meta.showAnswerAfterSubmit !== false;
+
+  _origSubmitPracticeRealtime();
+
+  // Gắn chi tiết từng câu đúng/sai vào bản ghi điểm vừa tạo
+  if (exam && appData.scores[0]) {
+    const graded = gradeStudentAnswers(exam, activePractice.answers || {});
+    appData.scores[0].examId = exam.id;
+    appData.scores[0].details = graded.details;
+    saveData(false);
+  }
+
+  // Nếu GV đang ĐÓNG xem đáp án -> ẩn toàn bộ lời giải & màu đúng/sai
+  if (!allowShowAns && exam) {
+    exam.questions.forEach((_, idx) => {
+      const expEl = document.getElementById(`p_explain_${idx}`);
+      if (expEl) expEl.style.display = "none";
+      for (let i = 0; i < 4; i++) {
+        const opt = document.getElementById(`p_opt_${idx}_${i}`);
+        if (opt) opt.classList.remove("correct", "wrong");
+      }
+    });
+    showToast("🔒 Giáo viên đã tạm đóng xem đáp án chi tiết sau khi nộp bài.");
+  }
+
+  // Cập nhật ngay bảng vinh danh & bảng điểm
+  applyScoreTimeFilter();
+  if (document.getElementById("view-exammanage")?.classList.contains("active")) {
+    renderParticipationTable();
+    renderManagedScoresTable();
+  }
+};
+
+// 5. Cập nhật phân quyền Giáo viên khác: Họ tên + Gmail (không cần pass), mở các mục giao diện trừ GitHub & Sao lưu
+applyRolePermissions = function() {
+  const role = getCurrentRole();
+  document.body.classList.remove("role-owner", "role-teacher", "role-student");
+  document.body.classList.add("role-" + role);
+
+  const chip = document.getElementById("roleBadgeChip");
+  const btnGV = document.getElementById("btnOpenTeacherLogin");
+  const btnOwner = document.getElementById("btnOpenOwnerLogin");
+  const btnLogout = document.getElementById("btnLogoutRole");
+
+  if (role === "owner") {
+    if (chip) { chip.className = "role-chip owner"; chip.textContent = "👑 Chủ sở hữu"; }
+    if (btnGV) btnGV.style.display = "inline-flex";
+    if (btnOwner) btnOwner.style.display = "none";
+    if (btnLogout) btnLogout.style.display = "none";
+  } else if (role === "teacher") {
+    const gmail = localStorage.getItem("azthi_teacher_gmail") || "";
+    if (chip) { chip.className = "role-chip teacher"; chip.textContent = `📧 GV: ${gmail}`; }
+    if (btnGV) btnGV.style.display = "none";
+    if (btnOwner) btnOwner.style.display = "inline-flex";
+    if (btnLogout) btnLogout.style.display = "inline-flex";
+  } else {
+    if (chip) { chip.className = "role-chip student"; chip.textContent = "🎓 Thí sinh làm bài"; }
+    if (btnGV) btnGV.style.display = "inline-flex";
+    if (btnOwner) btnOwner.style.display = "inline-flex";
+    if (btnLogout) btnLogout.style.display = "none";
+    switchView("practice");
+    enforceStrictSharedExamForStudent();
+  }
+};
+
+// Mở quyền các tab cho GV (vẫn chặn GitHub & Sao lưu qua CSS)
+const _prevSwitchViewRole = switchView;
+switchView = function(viewName) {
+  const role = getCurrentRole();
+  if (role === "student" && viewName !== "practice") {
+    showToast("🔒 Thí sinh nhận link chia sẻ chỉ được làm đề được mở!");
+    return;
+  }
+  _prevSwitchViewRole(viewName);
+  if (viewName === "exammanage") {
+    populateEmClassFilter();
+    syncShowAnswerAfterSubmitBtn();
+    renderParticipationTable();
+  }
+  if (viewName === "practice") {
+    enforceStrictSharedExamForStudent();
+  }
+};
+
+// Ghi đè refreshExamManageView để cập nhật đồng bộ bảng tham gia & nút mở/đóng đáp án
+const _prevRefreshEM = refreshExamManageView;
+refreshExamManageView = function() {
+  _prevRefreshEM();
+  syncShowAnswerAfterSubmitBtn();
+  renderParticipationTable();
+};
+  window.addEventListener("load", async () => {
+    await initApp();
+    if (typeof applyRolePermissions === "function") applyRolePermissions();
+  });
+
 </script>
 </body>
 </html>
