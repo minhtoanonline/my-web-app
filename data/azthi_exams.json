@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798354186799,
+  "updatedAt": 1798354266049,
   "teacherName": "THẦY/CÔ GIÁO TOÁN TRƯỜNG TRẦN VĂN LẮM",
   "autoShuffleMcq": true,
   "classes": [
@@ -762,7 +762,7 @@
           "type": "essay",
           "part": 4,
           "text": "Khảo sát số cân nặng ($\\text{kg}$) của một nhóm học sinh của một trường THPT cho kết quả như sau:\n$$40 \\quad 39 \\quad 56 \\quad 47 \\quad 65 \\quad 37 \\quad 56 \\quad 44 \\quad 39 \\quad 42 \\quad 56 \\quad 60$$\nXác định số trung vị, Mốt và khoảng tứ phân vị của mẫu số liệu trên.\nLời giải: Sắp xếp mẫu số liệu ($n = 12$) theo thứ tự không giảm:\n$$37; \\; 39; \\; 39; \\; 40; \\; 42; \\; 44; \\; 47; \\; 56; \\; 56; \\; 56; \\; 60; \\; 65$$\n- Số trung vị: $M_e = Q_2 = \\frac{44 + 47}{2} = 45,5$.\n- Mốt: $M_o = 56$ (có tần số lớn nhất bằng $3$).\n- Khoảng tứ phân vị:\n+ Nửa số liệu bên trái: $37; 39; 39; 40; 42; 44 \\Rightarrow Q_1 = \\frac{39 + 40}{2} = 39,5$.\n+ Nửa số liệu bên phải: $47; 56; 56; 56; 60; 65 \\Rightarrow Q_3 = \\frac{56 + 56}{2} = 56$.\n+ Khoảng tứ phân vị: $\\Delta_Q = Q_3 - Q_1 = 56 - 39,5 = 16,5$.",
-          "explain": ""
+          "explain": "AI hướng dẫn giải: Phân tích giả thiết \"Khảo sát số cân nặng (kg) của một nhóm học sinh của một trường THPT cho kết quả như sau: 4...\" và áp dụng công thức tương ứng."
         },
         {
           "id": "q_es_1798353999856_42",
