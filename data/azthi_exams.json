@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798354070686,
+  "updatedAt": 1798354109413,
   "teacherName": "THẦY/CÔ GIÁO TOÁN TRƯỜNG TRẦN VĂN LẮM",
   "autoShuffleMcq": true,
   "classes": [
@@ -638,22 +638,22 @@
             {
               "label": "a",
               "text": "$|\\overrightarrow{c}| = 2$",
-              "answer": null
+              "answer": "Đ"
             },
             {
               "label": "b",
               "text": "$\\overrightarrow{a} = 2\\overrightarrow{i} + 5\\overrightarrow{j}$",
-              "answer": null
+              "answer": "Đ"
             },
             {
               "label": "c",
               "text": "$(\\overrightarrow{a}, \\overrightarrow{b}) = 90^\\circ$ khi $x = \\frac{5}{2}$",
-              "answer": null
+              "answer": "Đ"
             },
             {
               "label": "d",
-              "text": "Để $\\overrightarrow{d} = (4x + 1)\\overrightarrow{i} + (4x + 1)\\overrightarrow{j}$ tạo với vectơ $\\overrightarrow{c}$ một góc $45^\\circ$ thì $x = -\\frac{1}{4}$.\n\nIII. PHẦN TRẢ LỜI NGẮN",
-              "answer": null
+              "text": "Để $\\overrightarrow{d} = (4x + 1)\\overrightarrow{i} + (4x + 1)\\overrightarrow{j}$ tạo với vectơ $\\overrightarrow{c}$ một góc $45^\\circ$ thì $x = -\\frac{1}{4}$.",
+              "answer": "Đ"
             }
           ],
           "explain": ""
